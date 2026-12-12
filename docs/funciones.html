@@ -326,7 +326,6 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      backdrop-filter: blur(4px);
     }
 
     .media-empty-thumb {
@@ -647,7 +646,6 @@
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
       z-index: 60;
       display: flex;
       justify-content: flex-end;
@@ -780,7 +778,6 @@
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
       z-index: 75;
       display: flex;
       align-items: center;
@@ -931,7 +928,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 3px 6px;
-      backdrop-filter: blur(6px);
       color: #fff;
     }
     .detail-zoom-btn {
@@ -1045,7 +1041,6 @@
       align-items: center;
       justify-content: center;
       z-index: 6;
-      backdrop-filter: blur(4px);
     }
     .detail-nav-btn:hover { background: var(--brand-orange); border-color: var(--brand-orange); }
     .detail-nav-btn.prev { left: 0.85rem; }
@@ -1061,7 +1056,6 @@
       font-weight: 700;
       padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
       z-index: 6;
     }
 
@@ -1226,13 +1220,11 @@
     .detail-sub-thumb img,
     .detail-sub-thumb video { width: 100%; height: 100%; object-fit: cover; }
 
-    /* ================= EDITOR MODAL (ORIGINAL CANVAS + GEMINI POLISH) ================= */
+    /* ================= EDITOR MODAL ================= */
     .modal-center-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       z-index: 80;
       display: none;
       align-items: center;
@@ -1353,7 +1345,7 @@
     }
     .media-remove:hover { background: #fef2f2; color: #ef4444; border-color: #fca5a5; }
 
-    /* Canvas Workspace (original interactive draggable stage) */
+    /* Canvas Workspace */
     .canvas-workspace {
       background: #f1f5f9;
       display: flex;
@@ -2156,7 +2148,7 @@
     </div>
   </div>
 
-  <!-- ==================== EDITOR MODAL (ORIGINAL CANVAS + DRAGGABLE NOTES) ==================== -->
+  <!-- ==================== EDITOR MODAL ==================== -->
   <div id="editor-modal" class="modal-center-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
     <div class="editor-modal">
       <div class="editor-header">
@@ -2620,7 +2612,7 @@
     // Estado del panel lateral de Observaciones
     let activeObsFeatureId = null;
 
-    // Estado del Modal de Detalle (reemplaza al visor anterior)
+    // Estado del Modal de Detalle
     const detailState = {
       isOpen: false,
       featureId: null,
@@ -2636,7 +2628,7 @@
     let detailPanStart = null;
 
     // Estado del Editor Canvas
-    let editorMode = "edit"; // 'create' | 'edit' | 'sub'
+    let editorMode = "edit";
     let editorParentId = null;
     let editorItem = null;
     let activeMediaIndex = -1;
@@ -2665,8 +2657,6 @@
 
     // ------------- Inicialización -------------
     async function init() {
-      await loadData();
-      renderList();
       setupEvents();
       await window.verifyAdminAuth();
     }
@@ -2682,6 +2672,13 @@
       const div = document.createElement("div");
       div.textContent = str;
       return div.innerHTML;
+    }
+
+    function cloneValue(val) {
+      if (typeof structuredClone === "function") {
+        try { return structuredClone(val); } catch {}
+      }
+      return JSON.parse(JSON.stringify(val));
     }
 
     function normalizeNotes(m) {
@@ -2773,7 +2770,7 @@
       }
     }
 
-    function buildThumbMediaHtml(media, size = 400) {
+    function buildThumbMediaHtml(media, size = 240) {
       if (!media || !media.url) {
         return `<div class="media-empty-thumb"><i class="fa-regular fa-image" style="font-size: 1.2rem;"></i><span>Sin archivos</span></div>`;
       }
@@ -2781,7 +2778,7 @@
         const poster = window.cloudinaryVideoPoster(media.url, { width: size });
         return poster
           ? `<img src="${escapeHtml(poster)}" alt="" loading="lazy" decoding="async">`
-          : `<video src="${escapeHtml(media.url)}" preload="metadata" muted></video>`;
+          : `<video src="${escapeHtml(media.url)}" preload="none" muted></video>`;
       }
       return `<img src="${escapeHtml(window.optimizeCloudinaryUrl(media.url, { width: size, height: Math.round(size * 0.72), crop: "fill" }))}" alt="" loading="lazy" decoding="async">`;
     }
@@ -2839,15 +2836,17 @@
 
     async function loadObservations() {
       try {
-        const { data, error } = await sb.from(OBS_TABLE).select("*");
+        const { data, error } = await sb
+          .from(OBS_TABLE)
+          .select("item_id, media_url, observations, strokes");
         if (error) throw error;
         observationsMap = new Map();
-        (data || []).forEach((row) => {
+        for (const row of data || []) {
           observationsMap.set(obsKey(row.item_id, row.media_url), {
             observations: normalizeObservationList(row.observations),
             strokes: Array.isArray(row.strokes) ? row.strokes : []
           });
-        });
+        }
       } catch (e) {
         console.warn("No se pudieron cargar las Observaciones:", e);
         observationsMap = new Map();
@@ -2856,12 +2855,12 @@
 
     function countObservations(item) {
       let total = 0;
-      (item.media || []).forEach((m) => {
+      for (const m of item.media || []) {
         total += getObservationEntry(item.id, m.url).observations.length;
-      });
-      (item.subfunctions || []).forEach((sub) => {
+      }
+      for (const sub of item.subfunctions || []) {
         total += countObservations(sub);
-      });
+      }
       return total;
     }
 
@@ -2905,7 +2904,7 @@
         media_type: media.type || "image",
         observations,
         strokes,
-        updated_at: (new Date()).toISOString()
+        updated_at: new Date().toISOString()
       };
       let { error } = await sb.from(OBS_TABLE).upsert(payload, { onConflict: "item_id,media_url" });
       if (error && /no unique|on conflict|constraint/i.test(error.message || "")) {
@@ -2943,8 +2942,10 @@
 
     async function deleteObservationsForItem(item) {
       if (!canManageObservations || !item) return;
-      for (const m of item.media || []) await deleteObservationsForMedia(item.id, m.url);
-      for (const sub of item.subfunctions || []) await deleteObservationsForItem(sub);
+      const tasks = [];
+      for (const m of item.media || []) tasks.push(deleteObservationsForMedia(item.id, m.url));
+      for (const sub of item.subfunctions || []) tasks.push(deleteObservationsForItem(sub));
+      if (tasks.length) await Promise.all(tasks);
     }
 
     function updateObservationUI() {
@@ -2975,7 +2976,11 @@
 
     async function loadData() {
       try {
-        const { data, error } = await sb.from(TABLE).select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
+        const { data, error } = await sb
+          .from(TABLE)
+          .select("id, title, description, progress, media, subfunctions, sort_order")
+          .order("sort_order", { ascending: true })
+          .order("created_at", { ascending: true });
         if (error) throw error;
         if (data && data.length > 0) {
           objectives = data.map((row) => normalizeItem({
@@ -2989,13 +2994,13 @@
           saveLocalBackup();
         } else {
           const backup = loadLocalBackup();
-          objectives = backup && backup.length ? backup.map(normalizeItem) : JSON.parse(JSON.stringify(DEFAULT_OBJECTIVES));
+          objectives = backup && backup.length ? backup.map(normalizeItem) : cloneValue(DEFAULT_OBJECTIVES);
         }
       } catch (e) {
         console.error("Error cargando avances:", e);
         lastLoadError = e;
         const backup = loadLocalBackup();
-        objectives = backup && backup.length ? backup.map(normalizeItem) : JSON.parse(JSON.stringify(DEFAULT_OBJECTIVES));
+        objectives = backup && backup.length ? backup.map(normalizeItem) : cloneValue(DEFAULT_OBJECTIVES);
       }
     }
 
@@ -3016,29 +3021,27 @@
 
     async function persistAll() {
       if (!isUserAdmin) return true;
-      let firstError = null;
-      for (let i = 0; i < objectives.length; i++) {
-        const o = objectives[i];
-        const { error } = await sb.from(TABLE).upsert({
-          id: o.id,
-          title: o.title || "",
-          description: o.description || "",
-          progress: computeProgress(o),
-          media: o.media || [],
-          subfunctions: o.subfunctions || [],
-          sort_order: i,
-          updated_at: (new Date()).toISOString()
-        });
-        if (error && !firstError) firstError = error;
+      const now = new Date().toISOString();
+      const rows = objectives.map((o, i) => ({
+        id: o.id,
+        title: o.title || "",
+        description: o.description || "",
+        progress: computeProgress(o),
+        media: o.media || [],
+        subfunctions: o.subfunctions || [],
+        sort_order: i,
+        updated_at: now
+      }));
+
+      const { error } = await sb.from(TABLE).upsert(rows, { onConflict: "id" });
+      if (error) {
+        lastSaveError = error;
+        console.error("Error guardando avances:", error);
+        toast(saveErrorMessage(error), "err");
+        return false;
       }
-      if (firstError) {
-        lastSaveError = firstError;
-        console.error("Error guardando avances:", firstError);
-        toast(saveErrorMessage(firstError), "err");
-      } else {
-        lastSaveError = null;
-      }
-      return !firstError;
+      lastSaveError = null;
+      return true;
     }
 
     function schedulePersistOne(item) {
@@ -3060,7 +3063,7 @@
         media: item.media || [],
         subfunctions: item.subfunctions || [],
         sort_order: index < 0 ? 0 : index,
-        updated_at: (new Date()).toISOString()
+        updated_at: new Date().toISOString()
       });
       if (error) {
         console.error("Error guardando avance:", error);
@@ -3083,24 +3086,39 @@
       try {
         let userId = null;
         if (sb && sb.auth) {
-          const { data: data2 } = await sb.auth.getSession();
-          if (data2 && data2.session && data2.session.user) userId = data2.session.user.id;
+          const { data: sessionData } = await sb.auth.getSession();
+          userId = sessionData?.session?.user?.id || null;
         }
         if (!userId) { redirectToIndex(); return; }
-        const { data, error } = await sb.from("profiles").select("role").eq("id", userId);
-        const profile = data && data.length > 0 ? data[0] : null;
-        if (error || !profile) { redirectToIndex(); return; }
-        const role = (profile.role || "").trim().toUpperCase();
+
+        const { data, error } = await sb.from("profiles").select("role").eq("id", userId).maybeSingle();
+        if (error || !data) { redirectToIndex(); return; }
+
+        const role = String(data.role || "").trim().toUpperCase();
         if (role === "OWNER") { redirectToIndex(); return; }
 
         document.body.classList.remove("auth-pending");
         currentUserRole = role;
         canManageObservations = ["ADMIN", "SUPERADMIN", "DEVELOPER"].includes(role);
-        if (canManageObservations) await loadObservations();
-
         const privilegedRoles = ["ADMIN", "DEVELOPER", "CS", "ADMINCS", "SUPERADMIN"];
-        if (privilegedRoles.includes(role)) enableAdminUI();
-        else disableAdminUI();
+        isUserAdmin = privilegedRoles.includes(role);
+
+        const tasks = [loadData()];
+        if (canManageObservations) tasks.push(loadObservations());
+        await Promise.all(tasks);
+
+        if (isUserAdmin) {
+          document.body.classList.add("is-admin-user");
+          updateObservationUI();
+          if (lastLoadError) {
+            toast("Aviso: no se pudo leer la tabla 'avances'. " + (lastLoadError.message || ""), "err");
+          }
+        } else {
+          disableAdminUI();
+          return;
+        }
+
+        renderList();
       } catch (err) {
         console.error("Error en verificación de administrador:", err);
         redirectToIndex();
@@ -3148,10 +3166,10 @@
         text.textContent = "Modo edición";
         editingId = null;
       }
-      renderList();
+      attachDragHandlers();
     }
 
-    // ------------- Renderizado de tarjetas (Interfaz Gemini) -------------
+    // ------------- Renderizado de tarjetas -------------
     function renderList() {
       const container = document.getElementById("objectives-list");
       container.innerHTML = "";
@@ -3197,7 +3215,7 @@
 
             <div class="media-thumb ${tier.is100 ? "is-100" : ""}" title="Ver detalle y archivos">
               ${primary ? `
-                ${buildThumbMediaHtml(primary, 400)}
+                ${buildThumbMediaHtml(primary, 240)}
                 <div class="media-thumb-overlay">
                   <div class="media-play-badge">
                     <i class="fa-solid ${primary.type === "video" ? "fa-play" : "fa-expand"}"></i>
@@ -3563,7 +3581,7 @@
       });
     }
 
-    // ------------- Modal de Detalle (Visor unificado + Trazos + Notas/Observaciones flotantes) -------------
+    // ------------- Modal de Detalle -------------
     const detailBackdrop = document.getElementById("detailBackdrop");
     const detailModalBox = document.getElementById("detailModalBox");
 
@@ -3758,7 +3776,6 @@
         avgLabel.classList.add("hidden");
       }
 
-      // Tabs
       const tabsBar = document.getElementById("detailTabsBar");
       const tabStructureBtn = document.getElementById("tabStructureBtn");
       const tabObsBtn = document.getElementById("tabObsBtn");
@@ -3779,7 +3796,6 @@
       structurePane.classList.toggle("hidden", isObsTab);
       obsPane.classList.toggle("hidden", !isObsTab);
 
-      // Principal & Subfunciones en columna lateral
       const mainPct = computeProgress(feat);
       const mainTier = getProgressTier(mainPct);
       const mainCover = (feat.media && feat.media[0]) || null;
@@ -3838,7 +3854,6 @@
 
       renderDetailInlineObservations(currentEntity, currentFile, obsEntry);
 
-      // Stage central
       const stage = document.getElementById("detailStage");
       const metaStrip = document.getElementById("detailMetaStrip");
       const thumbsRow = document.getElementById("detailThumbsRow");
@@ -3960,7 +3975,6 @@
 
       stage.appendChild(mediaWrap);
 
-      // Meta strip summary
       const firstNote = publicNotes.find((n) => (n.text || "").trim());
       document.getElementById("detailNoteText").textContent = firstNote
         ? (publicNotes.length > 1 ? `${firstNote.text} (+${publicNotes.length - 1} más)` : firstNote.text)
@@ -4051,7 +4065,7 @@
       });
     }
 
-    // ------------- Trazos Canvas (compartido Visor y Editor) -------------
+    // ------------- Trazos Canvas -------------
     function drawStrokesOn(canvas, strokes) {
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -4116,19 +4130,19 @@
       }
     }
 
-    // ------------- Editor Canvas (Diseño original con notas y observaciones arrastrables) -------------
+    // ------------- Editor Canvas -------------
     function prepareEditorState(mode, parentId, itemObj) {
       editorMode = mode;
       editorParentId = parentId;
       editingId = itemObj.id;
-      editorItem = JSON.parse(JSON.stringify(itemObj));
+      editorItem = cloneValue(itemObj);
       if (!Array.isArray(editorItem.media)) editorItem.media = [];
       editorItem.media.forEach((m) => {
         if (!Array.isArray(m.strokes)) m.strokes = [];
         if (!Array.isArray(m.notes)) m.notes = [];
         const obs = getObservationEntry(editorItem.id, m.url);
-        m.observations = JSON.parse(JSON.stringify(obs.observations || []));
-        m.observationStrokes = JSON.parse(JSON.stringify(obs.strokes || []));
+        m.observations = cloneValue(obs.observations || []);
+        m.observationStrokes = cloneValue(obs.strokes || []);
       });
       if (!Array.isArray(editorItem.subfunctions)) editorItem.subfunctions = [];
       editorOriginalMediaUrls = editorItem.media.map((m) => m.url);
@@ -5000,20 +5014,22 @@
       }
 
       if (canManageObservations) {
-        let observationsSaved = true;
-        for (const m of editorItem.media) {
-          m.observations = (m.observations || []).filter((n) => (n.text || "").trim() !== "");
-          if (!(await persistMediaObservations(editorItem.id, m))) observationsSaved = false;
-        }
-        if (!observationsSaved) {
+        const obsResults = await Promise.all(
+          editorItem.media.map((m) => {
+            m.observations = (m.observations || []).filter((n) => (n.text || "").trim() !== "");
+            return persistMediaObservations(editorItem.id, m);
+          })
+        );
+        if (obsResults.some((ok) => !ok)) {
           await persistAll();
           toast("Las Observaciones no se guardaron. Revisa permisos y vuelve a intentar.", "err");
           return;
         }
         const currentUrls = new Set(editorItem.media.map((m) => m.url));
-        for (const url of editorOriginalMediaUrls) {
-          if (!currentUrls.has(url)) await deleteObservationsForMedia(editorItem.id, url);
-        }
+        const delTasks = editorOriginalMediaUrls
+          .filter((url) => !currentUrls.has(url))
+          .map((url) => deleteObservationsForMedia(editorItem.id, url));
+        if (delTasks.length) await Promise.all(delTasks);
       }
 
       closeEditor();
@@ -5034,7 +5050,6 @@
         redirectToIndex();
       });
 
-      // Delegación en la lista de tarjetas
       const listEl = document.getElementById("objectives-list");
       listEl.addEventListener("click", (e) => {
         if (e.target.closest("input, [data-drag-handle]")) return;
@@ -5047,9 +5062,13 @@
           const subId = btn.dataset.sub;
 
           if (action === "toggle-subs") {
-            if (collapsedIds.has(id)) collapsedIds.delete(id);
+            const cardEl = btn.closest(".feature-card");
+            const drawerEl = cardEl?.querySelector(".subfunctions-drawer");
+            const willOpen = collapsedIds.has(id);
+            if (willOpen) collapsedIds.delete(id);
             else collapsedIds.add(id);
-            renderList();
+            btn.classList.toggle("expanded", willOpen);
+            if (drawerEl) drawerEl.classList.toggle("open", willOpen);
           } else if (action === "open-obs") {
             openObservationsPanel(id, null);
           } else if (action === "add-sub") {
@@ -5067,7 +5086,6 @@
               if (editingId === id) editingId = null;
               renderList();
               await deleteRowFromDb(id);
-              await persistAll();
               toast("Función eliminada", "", "fa-trash");
             });
           } else if (action === "delete-sub") {
@@ -5279,7 +5297,6 @@
         toast("Observación agregada", "ok");
       });
 
-      // Zoom y arrastre (pan) en Detail Stage para inspeccionar imagen y notas alrededor
       const detailStage = document.getElementById("detailStage");
       detailStage.addEventListener("wheel", (e) => {
         if (!detailStageMediaEl) return;
