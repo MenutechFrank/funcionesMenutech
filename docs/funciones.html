@@ -6,7 +6,7 @@
   <title>Funciones · Menutech</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
@@ -61,7 +61,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
@@ -73,7 +73,7 @@
     body.auth-pending #app-shell { visibility: hidden; }
 
     h1, h2, h3, h4, .font-display {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       letter-spacing: -0.02em;
     }
 
@@ -83,7 +83,7 @@
       cursor: pointer;
       border: none;
       background: none;
-      transition: all var(--transition-fast);
+      transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s var(--transition-fast);
     }
 
     button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
@@ -240,12 +240,12 @@
     .feature-main {
       padding: 1.25rem;
       display: grid;
-      grid-template-columns: 136px 1fr auto;
+      grid-template-columns: 112px 1fr auto;
       gap: 1.25rem;
       align-items: center;
     }
     body.is-admin-editing .feature-main {
-      grid-template-columns: auto 136px 1fr auto;
+      grid-template-columns: auto 112px 1fr auto;
     }
 
     .drag-handle {
@@ -409,7 +409,7 @@
       font-size: 0.72rem;
       padding: 1px 6px;
       border-radius: 999px;
-      transition: all var(--transition-fast);
+      transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s var(--transition-fast);
     }
     .btn-obs:hover .obs-badge-count {
       background: #fff;
@@ -733,7 +733,7 @@
       resize: vertical;
       border-radius: 6px;
       padding: 0.25rem 0.35rem;
-      transition: all var(--transition-fast);
+      transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s var(--transition-fast);
     }
     .obs-textarea-edit:not([readonly]):hover,
     .obs-textarea-edit:not([readonly]):focus {
@@ -773,16 +773,111 @@
       box-shadow: 0 0 0 3px rgba(127, 29, 58, 0.12);
     }
 
-    /* ================= FEATURE DETAIL MODAL ================= */
+    /* ================= INTERFAZ ROADMAP: CABECERA, RESUMEN Y TARJETAS ================= */
+    .topbar {
+      background: #020617;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner { max-width: 1152px; min-height: 64px; padding: 0.6rem 1.5rem; }
+    .brand-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+    }
+    .brand-logo-box svg { width: 20px; height: 20px; }
+    .topbar-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    .topbar-title .topbar-dot { color: #64748b; font-weight: 600; }
+    .topbar-title .topbar-accent { color: #fb923c; font-weight: 600; }
+    .topbar-brand > div:last-child { min-width: 0; }
+    .topbar-sub { color: #94a3b8; }
+    .topbar-controls { gap: 0.6rem; }
+    .btn-top { border-radius: 12px; padding: 0.5rem 0.95rem; }
+    .btn-edit-toggle { background: #0f172a; border: 1px solid rgba(51, 65, 85, 0.8); color: #e2e8f0; }
+    .btn-edit-toggle i { color: #fbbf24; }
+    .btn-edit-toggle:hover { background: #1e293b; color: #fff; }
+    .btn-edit-toggle.active { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .btn-edit-toggle.active i { color: inherit; }
+    .btn-add-feature {
+      background: linear-gradient(90deg, #ea580c, #f59e0b);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    }
+    .btn-add-feature:hover { background: linear-gradient(90deg, #f97316, #fbbf24); }
+    .btn-logout { border-radius: 12px; }
+
+    .main-container { max-width: 1152px; padding: 1.75rem 1.5rem 4rem; }
+
+    .page-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .page-summary-title { font-size: 1.5rem; font-weight: 700; color: var(--navy-900); letter-spacing: -0.02em; }
+    .page-summary-sub { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .page-summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #475569;
+      background: #fff;
+      padding: 0.5rem 0.875rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+    .page-summary-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .page-summary-chip .sep { color: #cbd5e1; }
+    .page-summary-chip .accent { color: #ea580c; font-weight: 600; }
+
+    .feature-card { border-radius: 16px; box-shadow: var(--shadow-sm); }
+    .feature-card:hover { border-color: #fb923c; box-shadow: var(--shadow-md); }
+    .feature-card:hover .feature-title { color: var(--brand-orange); }
+    .feature-card.dragging { border-color: var(--brand-orange); }
+    .feature-title { font-size: 1.1rem; transition: color var(--transition-fast); }
+    .media-thumb {
+      width: 112px;
+      height: 72px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+    }
+    .media-play-badge { width: 30px; height: 30px; font-size: 0.75rem; }
+    .btn-sub-toggle,
+    .pill-flow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.625rem;
+      border-radius: 8px;
+    }
+    .btn-sub-toggle { color: #334155; background: #f1f5f9; border: 1px solid rgba(226, 232, 240, 0.8); }
+    .btn-sub-toggle:hover { background: #e2e8f0; border-color: #cbd5e1; }
+    .pill-flow { color: #c2410c; background: rgba(255, 247, 237, 0.7); border: 1px solid rgba(254, 215, 170, 0.7); }
+    .progress-pill { font-family: inherit; }
+    .progress-track { background: #f1f5f9; }
+
+    .subfunctions-list { border-left-color: #fbbf24; }
+    .subfunction-item:hover { border-color: #fdba74; }
+
+    /* ================= FEATURE DETAIL MODAL (3 zonas + diagrama de flujo) ================= */
     .detail-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(2, 6, 23, 0.82);
       z-index: 75;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 0.5rem;
       animation: fadeIn 180ms ease;
     }
     .detail-backdrop.closing { animation: fadeOut 180ms ease forwards; }
@@ -790,118 +885,138 @@
     .detail-modal {
       background: #fff;
       width: 100%;
-      max-width: 1180px;
-      max-height: 94vh;
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
+      max-width: 1380px;
+      height: 94vh;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-modal);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       animation: scaleIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .detail-backdrop.closing .detail-modal { animation: scaleOut 180ms ease forwards; }
-    .detail-modal:fullscreen { max-width: 100vw; max-height: 100vh; border-radius: 0; }
+    .detail-modal:fullscreen { max-width: none; width: 100vw; height: 100vh; border-radius: 0; border: none; }
 
-    .detail-header {
-      padding: 1.05rem 1.45rem;
-      background: #fff;
-      border-bottom: 1px solid var(--border-subtle);
+    /* --- Columna izquierda (2/3) --- */
+    .detail-left {
+      width: 100%;
+      height: 62%;
+      min-height: 0;
+      padding: 0.75rem;
+      background: rgba(241, 245, 249, 0.7);
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      flex-shrink: 0;
+      gap: 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-y: auto;
     }
-    .detail-header-top {
+
+    .detail-top-card {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 0.875rem 1.25rem;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
+      flex-direction: column;
+      gap: 0.625rem;
+      flex-shrink: 0;
+      max-height: 230px;
+      overflow-y: auto;
     }
-    .detail-back-btn {
+    .detail-top-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .detail-title-block { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+    .detail-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .detail-title { font-size: 1.25rem; font-weight: 700; color: var(--navy-900); line-height: 1.2; }
+    .detail-kind-pill {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+    }
+    .detail-kind-pill.is-sub { background: #fef3c7; color: #78350f; border-color: #fbbf24; }
+    .detail-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+    .detail-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+
+    .detail-act-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
+      gap: 0.375rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--brand-orange);
-      background: var(--brand-orange-soft);
-      border: 1px solid var(--brand-orange-border);
-      padding: 0.28rem 0.72rem;
-      border-radius: 999px;
-      margin-bottom: 0.4rem;
+      border: 2px solid;
+      white-space: nowrap;
     }
-    .detail-back-btn:hover { background: var(--brand-orange); color: #fff; }
+    .detail-act-btn.dark { color: #fff; background: #0f172a; border-color: #020617; box-shadow: var(--shadow-sm); }
+    .detail-act-btn.dark:hover { background: #1e293b; }
+    .detail-act-btn.orange {
+      color: #fff;
+      background: linear-gradient(90deg, #ea580c, #f97316);
+      border-color: #c2410c;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+    }
+    .detail-act-btn.orange:hover { background: linear-gradient(90deg, #f97316, #f59e0b); }
+    .detail-act-btn.amber { color: #451a03; background: #fbbf24; border-color: #f59e0b; box-shadow: var(--shadow-sm); }
+    .detail-act-btn.amber:hover { background: #fcd34d; }
 
-    .detail-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
     .detail-header-btn {
       width: 36px;
       height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      color: var(--navy-700);
-      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      background: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-    .detail-header-btn:hover {
-      background: var(--navy-900);
-      color: #fff;
-      border-color: var(--navy-900);
-    }
+    .detail-header-btn:hover { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+    #closeDetailBtn:hover { background: #fff1f2; color: #be123c; border-color: #fda4af; }
 
-    .detail-progress-bar-row {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
+    .detail-progress-bar-row { display: flex; align-items: center; gap: 0.75rem; padding-top: 0.15rem; }
+    .detail-progress-bar-row .progress-track { flex: 1; height: 8px; }
+    .detail-counter { font-size: 0.6875rem; font-weight: 600; color: var(--text-muted); flex-shrink: 0; }
 
-    .detail-body {
+    .detail-view-card {
       flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: 1fr 330px;
-      background: #f8fafc;
-    }
-
-    .detail-gallery-col {
-      padding: 1rem 1.35rem;
+      min-height: 320px;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 0.875rem 1rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 0.75rem;
-      min-width: 0;
-      min-height: 0;
+      overflow: hidden;
     }
 
     .detail-stage {
       position: relative;
-      background: var(--navy-900);
-      border-radius: var(--radius-lg);
+      flex: 1;
+      min-height: 180px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 280px;
-      height: clamp(280px, 48vh, 460px);
       padding: 16px;
-      box-shadow: var(--shadow-md);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
       touch-action: none;
       cursor: grab;
+      container-type: size;
     }
     .detail-stage.is-empty { cursor: default; }
     .detail-stage.is-panning { cursor: grabbing; }
-    .detail-modal:fullscreen .detail-stage {
-      height: 66vh;
-      max-height: 66vh;
-    }
 
     .detail-stage-media {
       position: relative;
@@ -915,51 +1030,11 @@
       animation: fadeSlideSmooth 220ms ease;
     }
     .detail-stage.is-panning .detail-stage-media { transition: none; }
-
-    .detail-zoom-bar {
-      position: absolute;
-      bottom: 0.85rem;
-      left: 0.85rem;
-      z-index: 8;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 3px 6px;
-      color: #fff;
-    }
-    .detail-zoom-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      color: #e2e8f0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-    }
-    .detail-zoom-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
-    .detail-zoom-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-      min-width: 44px;
-      text-align: center;
-      padding: 0 4px;
-      border-radius: 999px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .detail-zoom-label:hover { background: rgba(255, 255, 255, 0.14); }
     .detail-stage-media img,
     .detail-stage-media video {
       display: block;
       max-width: 100%;
-      max-height: calc(clamp(280px, 48vh, 460px) - 32px);
+      max-height: 50vh;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -967,15 +1042,82 @@
       -webkit-user-drag: none;
       border-radius: 8px;
     }
-    .detail-modal:fullscreen .detail-stage-media img,
-    .detail-modal:fullscreen .detail-stage-media video {
-      max-height: calc(66vh - 32px);
+    @supports (height: 1cqh) {
+      .detail-stage-media img,
+      .detail-stage-media video { max-width: 100cqw; max-height: 100cqh; }
     }
-    .detail-stage-media canvas {
+    .detail-stage-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .detail-zoom-bar {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: 12px;
+      padding: 3px 6px;
+      color: #fff;
+    }
+    .detail-zoom-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+    }
+    .detail-zoom-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fb923c; }
+    .detail-zoom-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      min-width: 44px;
+      text-align: center;
+      padding: 0 4px;
+      border-radius: 8px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .detail-zoom-label:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .detail-title-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 6;
+      max-width: 62%;
+      padding: 0.25rem 0.625rem;
+      border-radius: 8px;
+      background: rgba(249, 115, 22, 0.2);
+      color: #fed7aa;
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+    .detail-counter-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 6;
+      padding: 0.25rem 0.625rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      font-size: 0.75rem;
+      font-weight: 600;
       pointer-events: none;
     }
 
@@ -1027,37 +1169,6 @@
     .viewer-observations-layer .viewer-note-bar { background: #f5e1e8; }
     .viewer-observations-layer .viewer-note-grip { color: var(--obs-wine); }
 
-    .detail-nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 6;
-    }
-    .detail-nav-btn:hover { background: var(--brand-orange); border-color: var(--brand-orange); }
-    .detail-nav-btn.prev { left: 0.85rem; }
-    .detail-nav-btn.next { right: 0.85rem; }
-
-    .detail-counter-badge {
-      position: absolute;
-      top: 0.85rem;
-      right: 0.85rem;
-      background: rgba(15, 23, 42, 0.82);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      z-index: 6;
-    }
 
     .detail-meta-strip {
       display: flex;
@@ -1065,94 +1176,130 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
-      background: #fff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.55rem 0.85rem;
+      background: #f8fafc;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      flex-shrink: 0;
     }
     .detail-note-text {
-      font-size: 0.84rem;
-      color: var(--navy-800);
+      flex: 1 1 240px;
+      min-width: 0;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
+      gap: 0.625rem;
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.45;
     }
+    .detail-note-dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; flex-shrink: 0; }
+    .detail-meta-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
-    .detail-thumbs-row {
-      display: flex;
-      gap: 0.55rem;
-      overflow-x: auto;
-      padding-bottom: 0.15rem;
-    }
-    .detail-thumb-btn {
-      width: 72px;
-      height: 48px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      background: var(--navy-900);
-      flex-shrink: 0;
-      position: relative;
-      opacity: 0.68;
-      transition: all var(--transition-fast);
-    }
-    .detail-thumb-btn:hover { opacity: 0.95; }
-    .detail-thumb-btn.active {
-      border-color: var(--brand-orange);
-      opacity: 1;
-      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.22);
-    }
-    .detail-thumb-btn img,
-    .detail-thumb-btn video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .detail-subs-col {
-      background: #fff;
-      border-left: 1px solid var(--border-subtle);
-      padding: 0.85rem 1rem;
+    /* --- Columna derecha (1/3): diagrama de flujo --- */
+    .detail-right {
+      width: 100%;
+      height: 38%;
+      min-height: 0;
+      background: #0f172a;
+      color: #fff;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      overflow-y: auto;
-      min-height: 0;
     }
+    .detail-right-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid #1e293b;
+      background: rgba(2, 6, 23, 0.7);
+      flex-shrink: 0;
+    }
+    .detail-right-title-wrap { min-width: 0; }
+    .detail-right-title-line { display: flex; align-items: center; gap: 0.5rem; }
+    .detail-mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f97316;
+      flex-shrink: 0;
+      
+    }
+    .detail-mode-dot.is-sub { background: #fbbf24; }
+    .detail-right-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .detail-right-sub { font-size: 0.6875rem; color: #94a3b8; margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .detail-right-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .detail-stats-badge {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.25rem 0.625rem;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      white-space: nowrap;
+    }
+    .detail-diagram-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: #451a03;
+      background: #fbbf24;
+      border: 1px solid #f59e0b;
+      white-space: nowrap;
+    }
+    .detail-diagram-back:hover { background: #fcd34d; }
 
     .detail-tabs-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 10px;
       gap: 3px;
+      margin: 0.65rem 1rem 0;
+      padding: 3px;
+      background: #1e293b;
+      border-radius: 10px;
       flex-shrink: 0;
     }
     .detail-tab-btn {
-      padding: 0.42rem 0.6rem;
+      padding: 0.4rem 0.6rem;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: #94a3b8;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
     }
-    .detail-tab-btn:hover { color: var(--navy-900); }
-    .detail-tab-btn.active { background: #fff; color: var(--navy-900); box-shadow: var(--shadow-sm); }
-    .detail-tab-btn.obs-tab.active { color: var(--obs-wine); }
+    .detail-tab-btn:hover { color: #fff; }
+    .detail-tab-btn.active { background: #334155; color: #fff; }
+    .detail-tab-btn.obs-tab.active { color: #fda4af; }
 
-    .detail-section-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.35rem;
+    .detail-flow-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 1.25rem 0.75rem; }
+    .detail-flow-scroll::-webkit-scrollbar { width: 6px; }
+    .detail-flow-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .detail-flow-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .detail-obs-card {
+      margin: 0.75rem;
+      padding: 0.85rem;
+      background: #fff;
+      color: var(--text-main);
+      border-radius: 12px;
     }
-    .detail-section-divider { height: 1px; background: var(--border-subtle); margin: 0.2rem 0; }
 
     .detail-comments-wrap {
       display: flex;
@@ -1188,43 +1335,419 @@
       flex-shrink: 0;
     }
 
-    .detail-sub-card {
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.7rem;
-      display: flex;
-      gap: 0.7rem;
-      align-items: flex-start;
-      text-align: left;
-      background: #fff;
-      transition: all var(--transition-fast);
+
+    /* --- Diagrama de flujo --- */
+    .flow-diagram { display: flex; flex-direction: column; align-items: stretch; }
+    .flow-grid {
       width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.1fr) 20px minmax(0, 1fr);
+      align-items: center;
     }
-    .detail-sub-card:hover { border-color: var(--brand-orange); background: var(--brand-orange-soft); }
-    .detail-sub-card.active {
-      border-color: var(--brand-orange);
-      background: var(--brand-orange-soft);
-      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.14);
-    }
-    .detail-sub-thumb {
-      width: 58px;
-      height: 44px;
-      border-radius: 8px;
+    .flow-cell { min-width: 0; display: flex; align-items: center; }
+    .flow-cell.left { justify-content: flex-end; }
+    .flow-cell.right { justify-content: flex-start; }
+    .flow-cell.center { flex-direction: column; justify-content: center; align-self: stretch; }
+    .flow-cell.conn { align-items: center; }
+    .flow-single { width: 100%; max-width: 230px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+    .flow-node {
+      position: relative;
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.5rem;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: rgba(30, 41, 59, 0.95);
+      color: #fff;
       overflow: hidden;
-      background: var(--navy-900);
-      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .flow-node:hover { border-color: rgba(251, 146, 60, 0.8); background: #1e293b; }
+    .flow-node.is-sub { border-color: rgba(245, 158, 11, 0.35); background: rgba(30, 41, 59, 0.9); }
+    .flow-node.is-sub:hover { border-color: #fcd34d; }
+    .flow-node.is-active {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: #fb923c;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.6), 0 10px 24px rgba(249, 115, 22, 0.2);
+      animation: flowPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flow-node.is-sub.is-active {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: #fcd34d;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.6), 0 10px 24px rgba(245, 158, 11, 0.15);
+      animation-name: flowPop;
+    }
+    .flow-node.is-empty { cursor: default; opacity: 0.8; }
+    .flow-node.is-empty:hover { border-color: #334155; background: rgba(30, 41, 59, 0.95); }
+
+    .flow-node-tag {
+      display: inline-block;
+      margin-bottom: 0.375rem;
+      padding: 0.0625rem 0.375rem;
+      border-radius: 4px;
+      font-size: 0.5938rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(249, 115, 22, 0.2);
+      color: #fed7aa;
+      border: 1px solid rgba(251, 146, 60, 0.3);
+    }
+    .flow-node.is-sub .flow-node-tag { background: rgba(251, 191, 36, 0.2); color: #fde68a; border-color: rgba(251, 191, 36, 0.3); }
+    .flow-node-thumb {
+      width: 100%;
+      height: 3.5rem;
+      border-radius: 8px;
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .detail-sub-thumb img,
-    .detail-sub-thumb video { width: 100%; height: 100%; object-fit: cover; }
+    .flow-node-thumb img,
+    .flow-node-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .flow-node-thumb .media-empty-thumb { background: #0b1220; color: #64748b; }
+    .flow-node-title {
+      margin-top: 0.375rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-    /* ================= EDITOR MODAL ================= */
+    .flow-folder {
+      position: relative;
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fff;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+    .flow-folder:hover { border-color: #fcd34d; background: rgba(245, 158, 11, 0.2); transform: translateY(-1px); }
+    .flow-folder-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+      padding: 0.0625rem 0.375rem;
+      border-radius: 4px;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.25);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .flow-folder .flow-node-thumb { height: 2.75rem; border-color: rgba(251, 191, 36, 0.25); }
+    .flow-folder-title {
+      margin-top: 0.25rem;
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: #fef3c7;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .flow-folder-meta {
+      margin-top: 0.125rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      font-size: 0.5625rem;
+      font-weight: 500;
+      color: rgba(252, 211, 77, 0.9);
+    }
+    .flow-folder-pct { font-weight: 700; color: #fde68a; }
+
+    .flow-floating { margin-top: 1.25rem; padding: 0.9rem 0.5rem 0; border-top: 1px dashed #334155; }
+    .flow-floating-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0 0 0.75rem;
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .flow-floating-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .flow-floating-item { animation: flowFloat 4.8s ease-in-out infinite; will-change: transform; }
+    .flow-floating .flow-folder { border-style: dashed; }
+    @keyframes flowFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Conexiones con luz en movimiento (inspiradas en CloudFlow) */
+    .flow-link { display: flex; flex-direction: column; align-items: center; padding: 0.25rem 0; }
+    .flow-link-line,
+    .flow-rail-line {
+      position: relative;
+      width: 2px;
+      height: 22px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #64748b, #94a3b8);
+    }
+    .flow-rail-line { height: 100%; min-height: 56px; }
+    .flow-link-line.is-sub { background: linear-gradient(180deg, rgba(251, 191, 36, 0.55), rgba(251, 191, 36, 0.8)); }
+    .flow-link-line,
+    .flow-rail-line { clip-path: inset(0 -8px); }
+    .flow-link-line::before,
+    .flow-link-line::after,
+    .flow-rail-line::before,
+    .flow-rail-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -3px;
+      width: 8px;
+      background: linear-gradient(180deg, transparent 28%, rgba(251, 146, 60, 0.55) 42%, #fff 50%, rgba(251, 146, 60, 0.55) 58%, transparent 72%);
+      transform: translateY(-100%);
+      opacity: 0;
+      will-change: transform;
+      animation: flowDown 2s linear infinite;
+    }
+    .flow-link-line::after,
+    .flow-rail-line::after { animation-delay: 1s; }
+    .flow-link-line.is-sub::before,
+    .flow-link-line.is-sub::after {
+      background: linear-gradient(180deg, transparent 28%, rgba(251, 191, 36, 0.55) 42%, #fff 50%, rgba(251, 191, 36, 0.55) 58%, transparent 72%);
+    }
+    .flow-link-arrow { color: #fb923c; font-size: 0.7rem; line-height: 1; margin-top: -2px; animation: flowChevron 2s ease-in-out infinite; }
+    .flow-link-arrow.is-sub { color: #fcd34d; }
+
+    .flow-hline {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(251, 191, 36, 0.55);
+    }
+    .flow-hline { clip-path: inset(-8px 0); }
+    .flow-hline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      top: -3px;
+      height: 8px;
+      background: linear-gradient(90deg, transparent 30%, rgba(251, 191, 36, 0.55) 44%, #fff 50%, rgba(251, 191, 36, 0.55) 56%, transparent 70%);
+      transform: translateX(-100%);
+      opacity: 0;
+      will-change: transform;
+      animation: flowRight 1.7s linear infinite;
+    }
+    .flow-hline.to-left::before {
+      background: linear-gradient(270deg, transparent 30%, rgba(251, 191, 36, 0.55) 44%, #fff 50%, rgba(251, 191, 36, 0.55) 56%, transparent 70%);
+      transform: translateX(100%);
+      animation-name: flowLeft;
+    }
+    .flow-hline-dot {
+      position: absolute;
+      top: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 6px 1px rgba(251, 191, 36, 0.8);
+    }
+    .flow-hline.to-right .flow-hline-dot { right: -1px; }
+    .flow-hline.to-left .flow-hline-dot { left: -1px; }
+    .flow-origin-dot {
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: #64748b;
+      pointer-events: none;
+    }
+
+    /* Destellos sutiles sobre el nodo activo */
+    .flow-node.is-active::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.16) 50%, transparent 62%);
+      transform: translateX(-130%);
+      animation: flowShimmer 3.8s ease-in-out 0.8s infinite;
+      pointer-events: none;
+    }
+    .flow-node.is-active::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      background: radial-gradient(circle, #fff 0 28%, rgba(255, 255, 255, 0) 72%);
+      animation: flowSpark 1.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes flowDown {
+      0% { transform: translateY(-100%); opacity: 0; }
+      15%, 85% { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+    @keyframes flowRight {
+      0% { transform: translateX(-100%); opacity: 0; }
+      20%, 80% { opacity: 1; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+    @keyframes flowLeft {
+      0% { transform: translateX(100%); opacity: 0; }
+      20%, 80% { opacity: 1; }
+      100% { transform: translateX(-100%); opacity: 0; }
+    }
+    @keyframes flowChevron {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(2px); }
+    }
+    @keyframes flowPop {
+      0% { transform: scale(0.96); }
+      55% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    @keyframes flowPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.6), 0 10px 24px rgba(249, 115, 22, 0.2); }
+      50% { box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3), 0 10px 30px rgba(249, 115, 22, 0.38); }
+    }
+    @keyframes flowPulseAmber {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.6), 0 10px 24px rgba(245, 158, 11, 0.15); }
+      50% { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3), 0 10px 30px rgba(245, 158, 11, 0.32); }
+    }
+    @keyframes flowShimmer {
+      0% { transform: translateX(-130%); }
+      45%, 100% { transform: translateX(130%); }
+    }
+    @keyframes flowSpark {
+      0%, 100% { opacity: 0.15; transform: scale(0.6); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes flowDot {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      70%, 100% { box-shadow: 0 0 0 7px rgba(249, 115, 22, 0); }
+    }
+    @keyframes flowDotAmber {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+      70%, 100% { box-shadow: 0 0 0 7px rgba(251, 191, 36, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-link-line::before, .flow-link-line::after,
+      .flow-rail-line::before, .flow-rail-line::after,
+      .flow-hline::before,
+      .flow-node.is-active::before, .flow-node.is-active::after { display: none; }
+      .flow-floating-item { animation: none; }
+    }
+
+    /* --- Árbol: función principal arriba, subfunciones debajo --- */
+    .tree { display: flex; flex-direction: column; align-items: stretch; }
+    .tree-root { display: flex; justify-content: center; }
+    .tree-root-node { max-width: 240px; }
+    .tree-root-node .flow-node-thumb { height: 5rem; }
+    .tree-meta { margin-top: 0.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; font-size: 0.625rem; font-weight: 500; color: #cbd5e1; }
+    .tree-pct { font-weight: 700; color: #fed7aa; }
+    .tree-stem { display: flex; justify-content: center; }
+    .tree-stem .flow-link-line { height: 18px; }
+    .tree-rows { display: flex; flex-direction: column; }
+    .tree-row { position: relative; display: flex; justify-content: center; }
+    .tree-rows.is-multi .tree-row { justify-content: flex-start; padding-left: 14px; }
+    .tree-rows.is-multi .tree-row:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: #64748b; }
+    .tree-child { position: relative; flex: 0 0 33.3333%; max-width: 33.3333%; min-width: 0; padding: 18px 4px 14px; }
+    .tree-child::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #64748b; }
+    .tree-child:first-child::before { left: 50%; }
+    .tree-child:last-child::before { right: 50%; }
+    .tree-rows:not(.is-multi) .tree-child:only-child::before { display: none; }
+    .tree-rows.is-multi .tree-child:first-child::before { left: -9px; }
+    .tree-drop { position: absolute !important; top: 2px; left: 50%; margin-left: -1px; height: 16px !important; }
+    .tree-drop::after { display: none !important; }
+    .tree-empty { margin: 0.75rem 0 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
+    .tree-child .flow-folder { padding: 0.4rem; }
+    .flow-folder.is-active {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: #fcd34d;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.6);
+      animation: flowPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flow-folder.is-active::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.16) 50%, transparent 62%);
+      transform: translateX(-130%);
+      animation: flowShimmer 3.8s ease-in-out 0.8s infinite;
+      pointer-events: none;
+    }
+
+    /* --- Carrusel del visor --- */
+    .detail-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.45); background: rgba(15, 23, 42, 0.82); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .detail-nav-btn:hover { background: #f97316; border-color: #fdba74; }
+    .detail-nav-btn.prev { left: 0.6rem; }
+    .detail-nav-btn.next { right: 0.6rem; }
+    .detail-thumbs-strip { position: relative; display: flex; gap: 0.4rem; overflow-x: auto; padding: 2px; flex-shrink: 0; }
+    .detail-thumb {
+      position: relative; flex: 0 0 auto; width: 76px; height: 50px; padding: 0; overflow: hidden;
+      border-radius: 8px; border: 2px solid transparent; background: #0f172a; cursor: pointer; opacity: 0.7;
+    }
+    .detail-thumb:hover { opacity: 1; }
+    .detail-thumb.is-active { border-color: #f97316; opacity: 1; }
+    .detail-thumb img, .detail-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .detail-thumb-n { position: absolute; left: 3px; bottom: 2px; font-size: 0.55rem; font-weight: 700; color: #fff; background: rgba(2, 6, 23, 0.75); padding: 0 4px; border-radius: 4px; }
+
+    .flow-node, .flow-folder { contain: layout paint; }
+    .detail-modal { contain: layout; }
+    #detailStructurePane, #detailObsPane { overscroll-behavior: contain; }
+
+    @media (min-width: 640px) {
+      .detail-backdrop { padding: 1rem; }
+      .detail-left { padding: 1rem; }
+    }
+    @media (min-width: 1024px) {
+      .detail-backdrop { padding: 1.5rem; }
+      .detail-modal { height: 88vh; flex-direction: row; }
+      .detail-left {
+        width: 66.667%;
+        height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+        overflow: hidden;
+      }
+      .detail-view-card { min-height: 0; }
+      .detail-right { width: 33.333%; height: 100%; }
+    }
+
+    /* ================= EDITOR MODAL (ORIGINAL CANVAS + GEMINI POLISH) ================= */
     .modal-center-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(15, 23, 42, 0.76);
       z-index: 80;
       display: none;
       align-items: center;
@@ -1287,7 +1810,7 @@
       font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, opacity .15s 0.2s;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
@@ -1345,7 +1868,60 @@
     }
     .media-remove:hover { background: #fef2f2; color: #ef4444; border-color: #fca5a5; }
 
-    /* Canvas Workspace */
+    .media-grip {
+      width: 18px;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .media-grip:hover { color: var(--brand-orange); }
+    .media-grip:active { cursor: grabbing; }
+    .media-item.dragging { opacity: 0.55; border-color: var(--brand-orange); }
+    .media-item.drop-before { box-shadow: 0 -3px 0 0 var(--brand-orange); }
+    .media-item.drop-after { box-shadow: 0 3px 0 0 var(--brand-orange); }
+
+    .ed-link-help { font-size: 0.75rem; color: var(--text-muted); margin: 0.1rem 0 0.55rem; line-height: 1.4; }
+    .ed-link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 0.5rem; }
+    .ed-link-opt {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #fff;
+      padding: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .ed-link-opt:hover { border-color: #fdba74; }
+    .ed-link-opt.active {
+      border-color: var(--brand-orange);
+      background: var(--brand-orange-soft);
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.12);
+    }
+    .ed-link-thumb {
+      height: 46px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+    }
+    .ed-link-thumb img,
+    .ed-link-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .ed-link-label { font-size: 11px; font-weight: 700; color: var(--navy-900); }
+
+    /* Canvas Workspace (original interactive draggable stage) */
     .canvas-workspace {
       background: #f1f5f9;
       display: flex;
@@ -1717,7 +2293,7 @@
     @media (max-width: 900px) {
       .feature-main,
       body.is-admin-editing .feature-main {
-        grid-template-columns: auto 110px 1fr;
+        grid-template-columns: auto 112px 1fr;
       }
       .feature-right {
         grid-column: 1 / -1;
@@ -1741,11 +2317,6 @@
         overflow-y: visible;
       }
       .editor-stage { height: 50vh; }
-      .detail-body { grid-template-columns: 1fr; }
-      .detail-subs-col {
-        border-left: none;
-        border-top: 1px solid var(--border-subtle);
-      }
     }
 
     @media (max-width: 540px) {
@@ -1964,10 +2535,10 @@
       <div class="topbar-inner">
         <div class="topbar-brand">
           <div class="brand-logo-box">
-            <i class="fa-solid fa-utensils"></i>
+            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7"/></svg>
           </div>
           <div>
-            <div class="topbar-title font-display">Menutech · Roadmap</div>
+            <div class="topbar-title"><span>Menutech</span><span class="topbar-dot">·</span><span class="topbar-accent">Roadmap</span></div>
             <div class="topbar-sub">Seguimiento de producto para restaurantes</div>
           </div>
         </div>
@@ -1992,6 +2563,19 @@
 
     <!-- ==================== MAIN CONTENT ==================== -->
     <main class="main-container">
+      <div class="page-summary">
+        <div>
+          <h1 class="page-summary-title">Funcionalidades del producto</h1>
+          <p class="page-summary-sub">Haz clic en cualquier tarjeta para inspeccionar su flujo vertical y subfunciones laterales.</p>
+        </div>
+        <div class="page-summary-chip">
+          <span class="dot"></span>
+          <span id="featuresCountLabel">0 funciones</span>
+          <span class="sep">|</span>
+          <span class="accent">Diagrama interactivo</span>
+        </div>
+      </div>
+
       <div id="editModeBanner" class="edit-banner">
         <div>
           <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -2043,89 +2627,110 @@
   <!-- ==================== FEATURE DETAIL MODAL ==================== -->
   <div id="detailBackdrop" class="detail-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
     <div id="detailModalBox" class="detail-modal">
-      <div class="detail-header">
-        <div class="detail-header-top">
-          <div style="min-width: 0; flex: 1;">
-            <button type="button" id="detailBackToMainBtn" class="detail-back-btn hidden">
-              <i class="fa-solid fa-arrow-left"></i>
-              <span>Volver a la función principal</span>
-            </button>
-            <h2 id="detailModalTitle" class="font-display" style="font-size: 1.4rem; font-weight: 700; color: var(--navy-900);">Título de función</h2>
-            <p id="detailModalDesc" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.2rem;"></p>
+
+      <!-- Columna izquierda: encabezado de la función + visor de archivos -->
+      <div class="detail-left">
+        <section class="detail-top-card">
+          <div class="detail-top-row">
+            <div class="detail-title-block">
+              <div class="detail-title-line">
+                <h2 id="detailModalTitle" class="detail-title">Título de función</h2>
+                <span id="detailKindPill" class="detail-kind-pill">Función principal</span>
+                <span id="detailProgressPill" class="progress-pill low">0%</span>
+              </div>
+              <p id="detailModalDesc" class="detail-desc"></p>
+            </div>
+
+            <div class="detail-actions">
+              <button type="button" id="detailPrevBtn" class="detail-act-btn dark hidden" title="Archivo anterior" aria-label="Archivo anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+                <span>Anterior paso</span>
+              </button>
+              <button type="button" id="detailNextBtn" class="detail-act-btn orange hidden" title="Archivo siguiente" aria-label="Archivo siguiente">
+                <span>Siguiente paso</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+              <button type="button" id="detailToggleSubBtn" class="detail-act-btn amber hidden" title="Ver o salir de la subfunción">
+                <i class="fa-solid fa-angles-right"></i>
+                <span id="detailToggleSubLabel">Ver subfunción</span>
+              </button>
+              <button type="button" id="detailEditBtn" class="detail-header-btn hidden" title="Editar en canvas" aria-label="Editar">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" id="detailFullscreenBtn" class="detail-header-btn" title="Pantalla completa" aria-label="Pantalla completa">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+              <button type="button" id="closeDetailBtn" class="detail-header-btn" title="Cerrar detalle (Esc)" aria-label="Cerrar detalle">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
           </div>
 
-          <div class="detail-header-actions">
-            <button type="button" id="detailEditBtn" class="detail-header-btn hidden" title="Editar en canvas" aria-label="Editar">
-              <i class="fa-solid fa-pen"></i>
-            </button>
-            <button type="button" id="detailFullscreenBtn" class="detail-header-btn" title="Pantalla completa" aria-label="Pantalla completa">
-              <i class="fa-solid fa-expand"></i>
-            </button>
-            <button type="button" id="closeDetailBtn" class="detail-header-btn" title="Cerrar detalle" aria-label="Cerrar detalle">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
+          <div class="detail-progress-bar-row">
+            <div class="progress-track">
+              <div class="progress-fill" id="detailProgressBar" style="width: 0%;"></div>
+            </div>
+            <span id="detailAvgLabel" class="avg-label hidden"></span>
+            <span id="detailStepCounter" class="detail-counter">Paso 1</span>
           </div>
-        </div>
+        </section>
 
-        <div class="detail-progress-bar-row">
-          <div class="progress-track" style="flex: 1; height: 10px;">
-            <div class="progress-fill" id="detailProgressBar" style="width: 0%;"></div>
-          </div>
-          <span id="detailAvgLabel" class="avg-label hidden"></span>
-          <span id="detailProgressPill" class="progress-pill low">0%</span>
-        </div>
-      </div>
-
-      <div class="detail-body">
-        <div class="detail-gallery-col">
+        <section class="detail-view-card">
           <div id="detailStage" class="detail-stage"></div>
+          <div id="detailThumbsStrip" class="detail-thumbs-strip hidden" aria-label="Imágenes"></div>
 
           <div id="detailMetaStrip" class="detail-meta-strip">
             <div class="detail-note-text">
-              <i class="fa-solid fa-note-sticky" style="color: var(--brand-orange);"></i>
+              <span class="detail-note-dot"></span>
               <span id="detailNoteText">Sin notas en este archivo.</span>
             </div>
-            <button type="button" id="detailFileObsBtn" class="btn-obs">
-              <i class="fa-solid fa-comments"></i>
-              <span>Observaciones</span>
-              <span id="detailFileObsCount" class="obs-badge-count">0</span>
-            </button>
+            <div class="detail-meta-right">
+              <button type="button" id="detailFileObsBtn" class="btn-obs">
+                <i class="fa-solid fa-comments"></i>
+                <span>Observaciones</span>
+                <span id="detailFileObsCount" class="obs-badge-count">0</span>
+              </button>
+            </div>
           </div>
+        </section>
+      </div>
 
-          <div id="detailThumbsRow" class="detail-thumbs-row" aria-label="Miniaturas de archivos"></div>
+      <!-- Columna derecha: diagrama de flujo vertical (u observaciones) -->
+      <aside class="detail-right" aria-label="Diagrama de flujo y observaciones">
+        <div class="detail-right-head">
+          <div class="detail-right-title-wrap">
+            <div class="detail-right-title-line">
+              <span id="detailDiagramDot" class="detail-mode-dot"></span>
+              <h3 id="detailDiagramTitle" class="detail-right-title">Diagrama de flujo</h3>
+            </div>
+            <p id="detailDiagramSubtitle" class="detail-right-sub">Función principal · Subfunciones</p>
+          </div>
+          <div class="detail-right-actions">
+            <button type="button" id="detailDiagramBackBtn" class="detail-diagram-back hidden" title="Regresar al diagrama de la función principal">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Diagrama principal</span>
+            </button>
+            <span id="detailDiagramStats" class="detail-stats-badge">0 pasos</span>
+          </div>
         </div>
 
-        <aside class="detail-subs-col" aria-label="Detalle y observaciones">
-          <div id="detailTabsBar" class="detail-tabs-bar" role="tablist">
-            <button type="button" role="tab" id="tabStructureBtn" class="detail-tab-btn active" data-detail-tab="structure">
-              <i class="fa-solid fa-layer-group"></i>
-              <span>Estructura</span>
-            </button>
-            <button type="button" role="tab" id="tabObsBtn" class="detail-tab-btn obs-tab" data-detail-tab="observations">
-              <i class="fa-solid fa-comments"></i>
-              <span>Observaciones</span>
-              <span id="detailTabObsCount" class="obs-badge-count" style="font-size: 0.68rem; padding: 0 5px;">0</span>
-            </button>
-          </div>
+        <div id="detailTabsBar" class="detail-tabs-bar hidden" role="tablist">
+          <button type="button" role="tab" id="tabStructureBtn" class="detail-tab-btn active" data-detail-tab="structure">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>Flujo</span>
+          </button>
+          <button type="button" role="tab" id="tabObsBtn" class="detail-tab-btn obs-tab" data-detail-tab="observations">
+            <i class="fa-solid fa-comments"></i>
+            <span>Observaciones</span>
+            <span id="detailTabObsCount" class="obs-badge-count" style="font-size: 0.68rem; padding: 0 5px;">0</span>
+          </button>
+        </div>
 
-          <div id="detailStructurePane" style="display: flex; flex-direction: column; gap: 0.65rem; flex: 1; overflow-y: auto;">
-            <div>
-              <div class="detail-section-label"><span>Principal</span></div>
-              <div id="detailPrincipalCard"></div>
-            </div>
+        <div id="detailStructurePane" class="detail-flow-scroll">
+          <div id="detailFlow" class="flow-diagram"></div>
+        </div>
 
-            <div class="detail-section-divider"></div>
-
-            <div style="display: flex; flex-direction: column; flex: 1; min-height: 0;">
-              <div class="detail-section-label">
-                <span>Subfunciones</span>
-                <span id="detailSubsCountBadge" style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); background: #f1f5f9; padding: 1px 7px; border-radius: 999px;">0</span>
-              </div>
-              <div id="detailSubsList" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
-            </div>
-          </div>
-
-          <div id="detailObsPane" class="detail-comments-wrap hidden">
+        <div id="detailObsPane" class="detail-comments-wrap detail-obs-card hidden">
             <div id="detailObsFileHeader" style="font-size: 0.76rem; font-weight: 700; color: var(--obs-wine); background: var(--obs-wine-soft); padding: 0.35rem 0.6rem; border-radius: 8px; display: flex; align-items: center; gap: 0.4rem;">
               <i class="fa-regular fa-file-image"></i>
               <span id="detailObsFileName" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Archivo actual</span>
@@ -2143,12 +2748,11 @@
               </div>
             </form>
           </div>
-        </aside>
-      </div>
+      </aside>
     </div>
   </div>
 
-  <!-- ==================== EDITOR MODAL ==================== -->
+  <!-- ==================== EDITOR MODAL (ORIGINAL CANVAS + DRAGGABLE NOTES) ==================== -->
   <div id="editor-modal" class="modal-center-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
     <div class="editor-modal">
       <div class="editor-header">
@@ -2168,6 +2772,12 @@
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label" for="ed-desc">Descripción</label>
             <textarea class="form-input" id="ed-desc" rows="3" placeholder="Describe brevemente el alcance de esta función..." style="resize: vertical;"></textarea>
+          </div>
+
+          <div id="ed-link-section" class="hidden">
+            <span class="form-label">Ligada a la imagen</span>
+            <p class="ed-link-help" id="ed-link-help"></p>
+            <div class="ed-link-grid" id="ed-link-list"></div>
           </div>
 
           <div>
@@ -2612,13 +3222,15 @@
     // Estado del panel lateral de Observaciones
     let activeObsFeatureId = null;
 
-    // Estado del Modal de Detalle
+    // Estado del Modal de Detalle (reemplaza al visor anterior)
     const detailState = {
       isOpen: false,
       featureId: null,
       subfunctionId: null,
       fileIndex: 0,
       activeTab: "structure",
+      mainFileIndex: 0,
+      flowKey: null,
       zoom: 1,
       pan: { x: 0, y: 0 }
     };
@@ -2628,7 +3240,7 @@
     let detailPanStart = null;
 
     // Estado del Editor Canvas
-    let editorMode = "edit";
+    let editorMode = "edit"; // 'create' | 'edit' | 'sub'
     let editorParentId = null;
     let editorItem = null;
     let activeMediaIndex = -1;
@@ -2657,6 +3269,8 @@
 
     // ------------- Inicialización -------------
     async function init() {
+      await loadData();
+      renderList();
       setupEvents();
       await window.verifyAdminAuth();
     }
@@ -2672,13 +3286,6 @@
       const div = document.createElement("div");
       div.textContent = str;
       return div.innerHTML;
-    }
-
-    function cloneValue(val) {
-      if (typeof structuredClone === "function") {
-        try { return structuredClone(val); } catch {}
-      }
-      return JSON.parse(JSON.stringify(val));
     }
 
     function normalizeNotes(m) {
@@ -2714,6 +3321,8 @@
         description: raw.description || "",
         progress: Number(raw.progress) || 0,
         media: normalizeMedia(raw.media),
+        // Imagen (URL) de la función principal a la que está ligada la subfunción; null = suelta.
+        parentMediaUrl: typeof raw.parentMediaUrl === "string" && raw.parentMediaUrl ? raw.parentMediaUrl : null,
         subfunctions: Array.isArray(raw.subfunctions) ? raw.subfunctions.map(normalizeItem) : []
       };
     }
@@ -2770,7 +3379,7 @@
       }
     }
 
-    function buildThumbMediaHtml(media, size = 240) {
+    function buildThumbMediaHtml(media, size = 400) {
       if (!media || !media.url) {
         return `<div class="media-empty-thumb"><i class="fa-regular fa-image" style="font-size: 1.2rem;"></i><span>Sin archivos</span></div>`;
       }
@@ -2778,7 +3387,7 @@
         const poster = window.cloudinaryVideoPoster(media.url, { width: size });
         return poster
           ? `<img src="${escapeHtml(poster)}" alt="" loading="lazy" decoding="async">`
-          : `<video src="${escapeHtml(media.url)}" preload="none" muted></video>`;
+          : `<video src="${escapeHtml(media.url)}" preload="metadata" muted></video>`;
       }
       return `<img src="${escapeHtml(window.optimizeCloudinaryUrl(media.url, { width: size, height: Math.round(size * 0.72), crop: "fill" }))}" alt="" loading="lazy" decoding="async">`;
     }
@@ -2836,17 +3445,15 @@
 
     async function loadObservations() {
       try {
-        const { data, error } = await sb
-          .from(OBS_TABLE)
-          .select("item_id, media_url, observations, strokes");
+        const { data, error } = await sb.from(OBS_TABLE).select("*");
         if (error) throw error;
         observationsMap = new Map();
-        for (const row of data || []) {
+        (data || []).forEach((row) => {
           observationsMap.set(obsKey(row.item_id, row.media_url), {
             observations: normalizeObservationList(row.observations),
             strokes: Array.isArray(row.strokes) ? row.strokes : []
           });
-        }
+        });
       } catch (e) {
         console.warn("No se pudieron cargar las Observaciones:", e);
         observationsMap = new Map();
@@ -2855,12 +3462,12 @@
 
     function countObservations(item) {
       let total = 0;
-      for (const m of item.media || []) {
+      (item.media || []).forEach((m) => {
         total += getObservationEntry(item.id, m.url).observations.length;
-      }
-      for (const sub of item.subfunctions || []) {
+      });
+      (item.subfunctions || []).forEach((sub) => {
         total += countObservations(sub);
-      }
+      });
       return total;
     }
 
@@ -2904,7 +3511,7 @@
         media_type: media.type || "image",
         observations,
         strokes,
-        updated_at: new Date().toISOString()
+        updated_at: (new Date()).toISOString()
       };
       let { error } = await sb.from(OBS_TABLE).upsert(payload, { onConflict: "item_id,media_url" });
       if (error && /no unique|on conflict|constraint/i.test(error.message || "")) {
@@ -2942,10 +3549,8 @@
 
     async function deleteObservationsForItem(item) {
       if (!canManageObservations || !item) return;
-      const tasks = [];
-      for (const m of item.media || []) tasks.push(deleteObservationsForMedia(item.id, m.url));
-      for (const sub of item.subfunctions || []) tasks.push(deleteObservationsForItem(sub));
-      if (tasks.length) await Promise.all(tasks);
+      for (const m of item.media || []) await deleteObservationsForMedia(item.id, m.url);
+      for (const sub of item.subfunctions || []) await deleteObservationsForItem(sub);
     }
 
     function updateObservationUI() {
@@ -2976,11 +3581,7 @@
 
     async function loadData() {
       try {
-        const { data, error } = await sb
-          .from(TABLE)
-          .select("id, title, description, progress, media, subfunctions, sort_order")
-          .order("sort_order", { ascending: true })
-          .order("created_at", { ascending: true });
+        const { data, error } = await sb.from(TABLE).select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
         if (error) throw error;
         if (data && data.length > 0) {
           objectives = data.map((row) => normalizeItem({
@@ -2994,13 +3595,13 @@
           saveLocalBackup();
         } else {
           const backup = loadLocalBackup();
-          objectives = backup && backup.length ? backup.map(normalizeItem) : cloneValue(DEFAULT_OBJECTIVES);
+          objectives = backup && backup.length ? backup.map(normalizeItem) : JSON.parse(JSON.stringify(DEFAULT_OBJECTIVES));
         }
       } catch (e) {
         console.error("Error cargando avances:", e);
         lastLoadError = e;
         const backup = loadLocalBackup();
-        objectives = backup && backup.length ? backup.map(normalizeItem) : cloneValue(DEFAULT_OBJECTIVES);
+        objectives = backup && backup.length ? backup.map(normalizeItem) : JSON.parse(JSON.stringify(DEFAULT_OBJECTIVES));
       }
     }
 
@@ -3021,27 +3622,29 @@
 
     async function persistAll() {
       if (!isUserAdmin) return true;
-      const now = new Date().toISOString();
-      const rows = objectives.map((o, i) => ({
-        id: o.id,
-        title: o.title || "",
-        description: o.description || "",
-        progress: computeProgress(o),
-        media: o.media || [],
-        subfunctions: o.subfunctions || [],
-        sort_order: i,
-        updated_at: now
-      }));
-
-      const { error } = await sb.from(TABLE).upsert(rows, { onConflict: "id" });
-      if (error) {
-        lastSaveError = error;
-        console.error("Error guardando avances:", error);
-        toast(saveErrorMessage(error), "err");
-        return false;
+      let firstError = null;
+      for (let i = 0; i < objectives.length; i++) {
+        const o = objectives[i];
+        const { error } = await sb.from(TABLE).upsert({
+          id: o.id,
+          title: o.title || "",
+          description: o.description || "",
+          progress: computeProgress(o),
+          media: o.media || [],
+          subfunctions: o.subfunctions || [],
+          sort_order: i,
+          updated_at: (new Date()).toISOString()
+        });
+        if (error && !firstError) firstError = error;
       }
-      lastSaveError = null;
-      return true;
+      if (firstError) {
+        lastSaveError = firstError;
+        console.error("Error guardando avances:", firstError);
+        toast(saveErrorMessage(firstError), "err");
+      } else {
+        lastSaveError = null;
+      }
+      return !firstError;
     }
 
     function schedulePersistOne(item) {
@@ -3063,7 +3666,7 @@
         media: item.media || [],
         subfunctions: item.subfunctions || [],
         sort_order: index < 0 ? 0 : index,
-        updated_at: new Date().toISOString()
+        updated_at: (new Date()).toISOString()
       });
       if (error) {
         console.error("Error guardando avance:", error);
@@ -3086,39 +3689,24 @@
       try {
         let userId = null;
         if (sb && sb.auth) {
-          const { data: sessionData } = await sb.auth.getSession();
-          userId = sessionData?.session?.user?.id || null;
+          const { data: data2 } = await sb.auth.getSession();
+          if (data2 && data2.session && data2.session.user) userId = data2.session.user.id;
         }
         if (!userId) { redirectToIndex(); return; }
-
-        const { data, error } = await sb.from("profiles").select("role").eq("id", userId).maybeSingle();
-        if (error || !data) { redirectToIndex(); return; }
-
-        const role = String(data.role || "").trim().toUpperCase();
+        const { data, error } = await sb.from("profiles").select("role").eq("id", userId);
+        const profile = data && data.length > 0 ? data[0] : null;
+        if (error || !profile) { redirectToIndex(); return; }
+        const role = (profile.role || "").trim().toUpperCase();
         if (role === "OWNER") { redirectToIndex(); return; }
 
         document.body.classList.remove("auth-pending");
         currentUserRole = role;
         canManageObservations = ["ADMIN", "SUPERADMIN", "DEVELOPER"].includes(role);
+        if (canManageObservations) await loadObservations();
+
         const privilegedRoles = ["ADMIN", "DEVELOPER", "CS", "ADMINCS", "SUPERADMIN"];
-        isUserAdmin = privilegedRoles.includes(role);
-
-        const tasks = [loadData()];
-        if (canManageObservations) tasks.push(loadObservations());
-        await Promise.all(tasks);
-
-        if (isUserAdmin) {
-          document.body.classList.add("is-admin-user");
-          updateObservationUI();
-          if (lastLoadError) {
-            toast("Aviso: no se pudo leer la tabla 'avances'. " + (lastLoadError.message || ""), "err");
-          }
-        } else {
-          disableAdminUI();
-          return;
-        }
-
-        renderList();
+        if (privilegedRoles.includes(role)) enableAdminUI();
+        else disableAdminUI();
       } catch (err) {
         console.error("Error en verificación de administrador:", err);
         redirectToIndex();
@@ -3166,13 +3754,15 @@
         text.textContent = "Modo edición";
         editingId = null;
       }
-      attachDragHandlers();
+      renderList();
     }
 
-    // ------------- Renderizado de tarjetas -------------
+    // ------------- Renderizado de tarjetas (Interfaz Gemini) -------------
     function renderList() {
       const container = document.getElementById("objectives-list");
       container.innerHTML = "";
+      const countLabel = document.getElementById("featuresCountLabel");
+      if (countLabel) countLabel.textContent = `${objectives.length} ${objectives.length === 1 ? "función" : "funciones"}`;
 
       if (objectives.length === 0) {
         container.innerHTML = `
@@ -3215,7 +3805,7 @@
 
             <div class="media-thumb ${tier.is100 ? "is-100" : ""}" title="Ver detalle y archivos">
               ${primary ? `
-                ${buildThumbMediaHtml(primary, 240)}
+                ${buildThumbMediaHtml(primary, 400)}
                 <div class="media-thumb-overlay">
                   <div class="media-play-badge">
                     <i class="fa-solid ${primary.type === "video" ? "fa-play" : "fa-expand"}"></i>
@@ -3237,6 +3827,10 @@
                     <i class="fa-solid fa-chevron-down chevron"></i>
                     <span>${subs.length} ${subWord}</span>
                   </button>
+                ` : ""}
+
+                ${mediaList.length > 0 ? `
+                  <span class="pill-flow"><i class="fa-regular fa-images"></i> ${mediaList.length} ${mediaList.length === 1 ? "pantalla" : "pantallas"} en flujo</span>
                 ` : ""}
 
                 ${canManageObservations ? `
@@ -3581,7 +4175,7 @@
       });
     }
 
-    // ------------- Modal de Detalle -------------
+    // ------------- Modal de Detalle (Visor unificado + Trazos + Notas/Observaciones flotantes) -------------
     const detailBackdrop = document.getElementById("detailBackdrop");
     const detailModalBox = document.getElementById("detailModalBox");
 
@@ -3593,6 +4187,8 @@
       detailState.featureId = featureId;
       detailState.subfunctionId = subfunctionId;
       detailState.fileIndex = fileIndex;
+      detailState.mainFileIndex = 0;
+      detailState.flowKey = null;
       detailState.activeTab = safeTab;
       detailState.zoom = 1;
       detailState.pan = { x: 0, y: 0 };
@@ -3740,6 +4336,124 @@
       }
     }
 
+    // ------------- Diagrama de flujo del modal de detalle -------------
+    // Cada archivo (imagen/video) de la función es un paso de la línea vertical principal.
+    // Las subfunciones se muestran como carpetas a los lados; al entrar, el diagrama pasa a
+    // mostrar los archivos de esa subfunción. No se guarda ni inventa ningún dato nuevo.
+    function flowNodeTitle(m, idx) {
+      const note = (m.notes || []).find((n) => (n.text || "").trim());
+      if (note) {
+        const t = note.text.trim().replace(/\s+/g, " ");
+        return t.length > 60 ? t.slice(0, 59) + "…" : t;
+      }
+      return `${m.type === "video" ? "Video" : "Pantalla"} ${idx + 1}`;
+    }
+
+    // Subfunción ligada al archivo activo (la primera que apunte a esa imagen).
+    function getContextualDetailSub(feat, fileIndex) {
+      const file = (feat.media || [])[fileIndex];
+      if (!file) return null;
+      return (feat.subfunctions || []).find((s) => s.parentMediaUrl === file.url) || null;
+    }
+
+    function mediaCountLabel(files) {
+      const n = files.length;
+      if (n === 0) return "Sin archivos";
+      const allImg = files.every((m) => m.type !== "video");
+      return `${n} ${allImg ? (n === 1 ? "imagen" : "imágenes") : (n === 1 ? "archivo" : "archivos")}`;
+    }
+
+    function treeRootHtml(feat, isActive) {
+      const files = feat.media || [];
+      return `
+        <button type="button" class="flow-node tree-root-node${isActive ? " is-active" : ""}"
+          data-select-principal="1" data-active-node="${isActive ? "true" : "false"}"
+          ${isActive ? 'aria-current="true"' : ""} title="Ver imágenes de ${escapeHtml(feat.title || "la función")}">
+          <span class="flow-node-tag">Función principal</span>
+          <div class="flow-node-thumb">${buildThumbMediaHtml(files[0] || null, 300)}</div>
+          <p class="flow-node-title">${escapeHtml(feat.title || "Sin título")}</p>
+          <p class="tree-meta"><span>${mediaCountLabel(files)}</span><span class="tree-pct">${computeProgress(feat)}%</span></p>
+        </button>`;
+    }
+
+    function treeSubHtml(sub, order, isActive) {
+      const files = sub.media || [];
+      return `
+        <div class="tree-child">
+          <div class="flow-link-line is-sub tree-drop" aria-hidden="true"></div>
+          <button type="button" class="flow-folder${isActive ? " is-active" : ""}" data-select-sub="${escapeHtml(sub.id)}"
+            data-active-node="${isActive ? "true" : "false"}" ${isActive ? 'aria-current="true"' : ""}
+            title="Ver imágenes de ${escapeHtml(sub.title || "la subfunción")}">
+            <span class="flow-folder-tag"><i class="fa-solid fa-folder"></i> Sub ${order + 1}</span>
+            <div class="flow-node-thumb">${buildThumbMediaHtml(files[0] || null, 200)}</div>
+            <p class="flow-folder-title">${escapeHtml(sub.title || "Sin título")}</p>
+            <p class="flow-folder-meta">
+              <span>${mediaCountLabel(files)}</span>
+              <span class="flow-folder-pct">${computeProgress(sub)}%</span>
+            </p>
+          </button>
+        </div>`;
+    }
+
+    // Árbol: un nodo para la función principal y, debajo, un nodo por subfunción.
+    function buildTreeHtml(feat, activeSubId) {
+      const subs = feat.subfunctions || [];
+      let html = `<div class="tree-root">${treeRootHtml(feat, !activeSubId)}</div>`;
+      if (subs.length === 0) return html + `<p class="tree-empty">Esta función no tiene subfunciones.</p>`;
+      const PER_ROW = 3;
+      const rows = [];
+      for (let i = 0; i < subs.length; i += PER_ROW) rows.push(subs.slice(i, i + PER_ROW).map((sub, j) => ({ sub, order: i + j })));
+      html += `<div class="tree-stem" aria-hidden="true"><div class="flow-link-line"></div></div>`;
+      html += `<div class="tree-rows${rows.length > 1 ? " is-multi" : ""}">${rows
+        .map((r) => `<div class="tree-row">${r.map((e) => treeSubHtml(e.sub, e.order, e.sub.id === activeSubId)).join("")}</div>`)
+        .join("")}</div>`;
+      return html;
+    }
+
+    function centerActiveFlowNode() {
+      requestAnimationFrame(() => {
+        const scrollEl = document.getElementById("detailStructurePane");
+        const flowEl = document.getElementById("detailFlow");
+        if (!scrollEl || !flowEl || !scrollEl.clientHeight) return;
+        const active = flowEl.querySelector('[data-active-node="true"]');
+        if (!active) return;
+        const cRect = scrollEl.getBoundingClientRect();
+        const aRect = active.getBoundingClientRect();
+        const centerY = aRect.top - cRect.top + scrollEl.scrollTop + aRect.height / 2;
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        scrollEl.scrollTo({ top: Math.max(0, centerY - scrollEl.clientHeight / 2), behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+
+    function renderDetailFlow(feat, activeSub, files) {
+      const scrollEl = document.getElementById("detailStructurePane");
+      const flowEl = document.getElementById("detailFlow");
+      const key = `${feat.id}|${activeSub ? activeSub.id : "main"}`;
+      const sameKey = detailState.flowKey === key;
+      const keepScroll = sameKey ? scrollEl.scrollTop : 0;
+
+      const subs = feat.subfunctions || [];
+      document.getElementById("detailDiagramTitle").textContent = "Mapa de la función";
+      document.getElementById("detailDiagramSubtitle").textContent = activeSub
+        ? `Viendo: ${activeSub.title || "Subfunción"}`
+        : "Función principal · Subfunciones";
+      document.getElementById("detailDiagramDot").classList.toggle("is-sub", !!activeSub);
+      document.getElementById("detailDiagramBackBtn").classList.add("hidden");
+      document.getElementById("detailDiagramStats").textContent = `${subs.length} ${subs.length === 1 ? "subfunción" : "subfunciones"}`;
+      flowEl.innerHTML = `<div class="tree">${buildTreeHtml(feat, activeSub ? activeSub.id : null)}</div>`;
+
+      scrollEl.scrollTop = keepScroll;
+      detailState.flowKey = key;
+      if (!sameKey) centerActiveFlowNode();
+    }
+
+    function detailBackToMain() {
+      detailState.subfunctionId = null;
+      detailState.fileIndex = 0;
+      resetDetailTransform();
+      renderDetailModal();
+    }
+
     function renderDetailModal() {
       const feat = findItem(detailState.featureId);
       if (!feat) return;
@@ -3753,10 +4467,13 @@
       if (detailState.fileIndex >= files.length) detailState.fileIndex = 0;
       const currentFile = files[detailState.fileIndex] || null;
 
-      document.getElementById("detailBackToMainBtn").classList.toggle("hidden", !activeSub);
+      // Tarjeta superior: título, tipo, descripción, avance y acciones
       document.getElementById("detailEditBtn").classList.toggle("hidden", !isUserAdmin);
       document.getElementById("detailModalTitle").textContent = currentEntity.title || "Sin título";
       document.getElementById("detailModalDesc").textContent = currentEntity.description || "Sin descripción detallada.";
+      const kindPill = document.getElementById("detailKindPill");
+      kindPill.textContent = activeSub ? `Subfunción de ${feat.title || "la función"}` : "Función principal";
+      kindPill.classList.toggle("is-sub", !!activeSub);
 
       const pct = computeProgress(currentEntity);
       const tier = getProgressTier(pct);
@@ -3776,14 +4493,28 @@
         avgLabel.classList.add("hidden");
       }
 
+      document.getElementById("detailStepCounter").textContent = files.length === 0
+        ? "Sin archivos"
+        : activeSub
+          ? `${activeSub.title || "Subfunción"} · Imagen ${detailState.fileIndex + 1} de ${files.length}`
+          : `Imagen ${detailState.fileIndex + 1} de ${files.length}`;
+
+      document.getElementById("detailPrevBtn").classList.toggle("hidden", files.length <= 1);
+      document.getElementById("detailNextBtn").classList.toggle("hidden", files.length <= 1);
+
+      const toggleSubBtn = document.getElementById("detailToggleSubBtn");
+      toggleSubBtn.classList.toggle("hidden", !activeSub);
+      document.getElementById("detailToggleSubLabel").textContent = "Volver a función principal";
+
+      // Pestañas (Observaciones solo para los roles con permiso)
       const tabsBar = document.getElementById("detailTabsBar");
       const tabStructureBtn = document.getElementById("tabStructureBtn");
       const tabObsBtn = document.getElementById("tabObsBtn");
       const structurePane = document.getElementById("detailStructurePane");
       const obsPane = document.getElementById("detailObsPane");
 
+      tabsBar.classList.toggle("hidden", !canManageObservations);
       tabObsBtn.classList.toggle("hidden", !canManageObservations);
-      tabsBar.style.gridTemplateColumns = canManageObservations ? "1fr 1fr" : "1fr";
 
       const obsEntry = currentFile && canManageObservations
         ? getObservationEntry(currentEntity.id, currentFile.url)
@@ -3796,67 +4527,24 @@
       structurePane.classList.toggle("hidden", isObsTab);
       obsPane.classList.toggle("hidden", !isObsTab);
 
-      const mainPct = computeProgress(feat);
-      const mainTier = getProgressTier(mainPct);
-      const mainCover = (feat.media && feat.media[0]) || null;
-      document.getElementById("detailPrincipalCard").innerHTML = `
-        <button type="button" class="detail-sub-card ${!activeSub ? "active" : ""}" data-select-principal="true">
-          <div class="detail-sub-thumb">
-            ${mainCover ? buildThumbMediaHtml(mainCover, 200) : `<div style="color:#64748b;"><i class="fa-regular fa-image"></i></div>`}
-          </div>
-          <div style="flex:1; min-width:0;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
-              <span style="font-weight:700; font-size:0.86rem; color:var(--navy-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(feat.title)}</span>
-              <span class="progress-pill ${mainTier.cls}" style="font-size:0.72rem; padding:1px 7px;">${mainPct}%</span>
-            </div>
-            <p style="font-size:0.76rem; color:var(--text-muted); margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
-              ${escapeHtml(feat.description || "Sin descripción.")}
-            </p>
-          </div>
-        </button>
-      `;
-
-      const subs = feat.subfunctions || [];
-      document.getElementById("detailSubsCountBadge").textContent = subs.length;
-      const subsList = document.getElementById("detailSubsList");
-      if (subs.length === 0) {
-        subsList.innerHTML = `
-          <div style="text-align:center; padding: 1.5rem 0.75rem; border: 1.5px dashed var(--border-subtle); border-radius: var(--radius-md); color: var(--text-muted);">
-            <i class="fa-solid fa-diagram-project" style="font-size: 1.25rem; opacity: 0.45; margin-bottom: 0.35rem;"></i>
-            <p style="font-size: 0.8rem; font-weight: 600;">Sin subfunciones</p>
-            <p style="font-size: 0.74rem; margin-top: 2px;">Esta función no tiene subfunciones divididas.</p>
-          </div>
-        `;
-      } else {
-        subsList.innerHTML = subs.map((sub) => {
-          const sPct = computeProgress(sub);
-          const sTier = getProgressTier(sPct);
-          const sCover = (sub.media && sub.media[0]) || null;
-          const isSelected = activeSub && activeSub.id === sub.id;
-          return `
-            <button type="button" class="detail-sub-card ${isSelected ? "active" : ""}" data-select-sub="${escapeHtml(sub.id)}">
-              <div class="detail-sub-thumb">
-                ${sCover ? buildThumbMediaHtml(sCover, 200) : `<div style="color:#64748b;"><i class="fa-regular fa-image"></i></div>`}
-              </div>
-              <div style="flex:1; min-width:0;">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
-                  <span style="font-weight:700; font-size:0.86rem; color:var(--navy-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(sub.title)}</span>
-                  <span class="progress-pill ${sTier.cls}" style="font-size:0.72rem; padding:1px 7px;">${sPct}%</span>
-                </div>
-                <p style="font-size:0.76rem; color:var(--text-muted); margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
-                  ${escapeHtml(sub.description || "Sin descripción.")}
-                </p>
-              </div>
-            </button>
-          `;
-        }).join("");
-      }
+      // Columna derecha: diagrama de flujo
+      renderDetailFlow(feat, activeSub, files);
 
       renderDetailInlineObservations(currentEntity, currentFile, obsEntry);
 
+      // Carrusel: tira de miniaturas con todas las imágenes de la función / subfunción activa
+      const strip = document.getElementById("detailThumbsStrip");
+      strip.classList.toggle("hidden", files.length <= 1);
+      strip.innerHTML = files.length <= 1 ? "" : files.map((m, i) => `
+        <button type="button" class="detail-thumb${i === detailState.fileIndex ? " is-active" : ""}" data-thumb-idx="${i}" title="${escapeHtml(flowNodeTitle(m, i))}">
+          ${buildThumbMediaHtml(m, 160)}<span class="detail-thumb-n">${i + 1}</span>
+        </button>`).join("");
+      const activeThumb = strip.querySelector(".is-active");
+      if (activeThumb) strip.scrollLeft = activeThumb.offsetLeft - strip.clientWidth / 2 + activeThumb.offsetWidth / 2;
+
+      // Visor central
       const stage = document.getElementById("detailStage");
       const metaStrip = document.getElementById("detailMetaStrip");
-      const thumbsRow = document.getElementById("detailThumbsRow");
       stage.innerHTML = "";
       stage.classList.remove("is-empty", "is-panning");
       detailStageMediaEl = null;
@@ -3872,34 +4560,26 @@
           </div>
         `;
         metaStrip.classList.add("hidden");
-        thumbsRow.innerHTML = "";
         return;
       }
 
       metaStrip.classList.remove("hidden");
 
-      if (files.length > 1) {
-        const prevBtn = document.createElement("button");
-        prevBtn.type = "button";
-        prevBtn.className = "detail-nav-btn prev";
-        prevBtn.id = "detailPrevBtn";
-        prevBtn.setAttribute("aria-label", "Archivo anterior");
-        prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left"></i>`;
-        stage.appendChild(prevBtn);
-
-        const nextBtn = document.createElement("button");
-        nextBtn.type = "button";
-        nextBtn.className = "detail-nav-btn next";
-        nextBtn.id = "detailNextBtn";
-        nextBtn.setAttribute("aria-label", "Archivo siguiente");
-        nextBtn.innerHTML = `<i class="fa-solid fa-chevron-right"></i>`;
-        stage.appendChild(nextBtn);
-      }
+      const titleBadge = document.createElement("span");
+      titleBadge.className = "detail-title-badge";
+      titleBadge.textContent = flowNodeTitle(currentFile, detailState.fileIndex);
+      stage.appendChild(titleBadge);
 
       const counter = document.createElement("span");
       counter.className = "detail-counter-badge";
-      counter.textContent = `${detailState.fileIndex + 1} / ${files.length}`;
+      counter.textContent = `${detailState.fileIndex + 1}/${files.length}`;
       stage.appendChild(counter);
+
+      if (files.length > 1) {
+        stage.insertAdjacentHTML("beforeend", `
+          <button type="button" class="detail-nav-btn prev" data-nav="prev" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="detail-nav-btn next" data-nav="next" title="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>`);
+      }
 
       const zoomBar = document.createElement("div");
       zoomBar.className = "detail-zoom-bar";
@@ -3975,6 +4655,7 @@
 
       stage.appendChild(mediaWrap);
 
+      // Franja de notas públicas del archivo activo
       const firstNote = publicNotes.find((n) => (n.text || "").trim());
       document.getElementById("detailNoteText").textContent = firstNote
         ? (publicNotes.length > 1 ? `${firstNote.text} (+${publicNotes.length - 1} más)` : firstNote.text)
@@ -3983,12 +4664,6 @@
       const fileObsBtn = document.getElementById("detailFileObsBtn");
       fileObsBtn.classList.toggle("hidden", !canManageObservations);
       document.getElementById("detailFileObsCount").textContent = obsEntry.observations.length;
-
-      thumbsRow.innerHTML = files.map((f, idx) => `
-        <button type="button" class="detail-thumb-btn ${idx === detailState.fileIndex ? "active" : ""}" data-thumb-idx="${idx}" title="${escapeHtml(mediaDisplayName(f, idx))}">
-          ${buildThumbMediaHtml(f, 200)}
-        </button>
-      `).join("");
     }
 
     function renderDetailInlineObservations(currentEntity, currentFile, obsEntry) {
@@ -4065,7 +4740,7 @@
       });
     }
 
-    // ------------- Trazos Canvas -------------
+    // ------------- Trazos Canvas (compartido Visor y Editor) -------------
     function drawStrokesOn(canvas, strokes) {
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -4130,21 +4805,22 @@
       }
     }
 
-    // ------------- Editor Canvas -------------
+    // ------------- Editor Canvas (Diseño original con notas y observaciones arrastrables) -------------
     function prepareEditorState(mode, parentId, itemObj) {
       editorMode = mode;
       editorParentId = parentId;
       editingId = itemObj.id;
-      editorItem = cloneValue(itemObj);
+      editorItem = JSON.parse(JSON.stringify(itemObj));
       if (!Array.isArray(editorItem.media)) editorItem.media = [];
       editorItem.media.forEach((m) => {
         if (!Array.isArray(m.strokes)) m.strokes = [];
         if (!Array.isArray(m.notes)) m.notes = [];
         const obs = getObservationEntry(editorItem.id, m.url);
-        m.observations = cloneValue(obs.observations || []);
-        m.observationStrokes = cloneValue(obs.strokes || []);
+        m.observations = JSON.parse(JSON.stringify(obs.observations || []));
+        m.observationStrokes = JSON.parse(JSON.stringify(obs.strokes || []));
       });
       if (!Array.isArray(editorItem.subfunctions)) editorItem.subfunctions = [];
+      editorItem.parentMediaUrl = mode === "sub" ? (editorItem.parentMediaUrl || null) : null;
       editorOriginalMediaUrls = editorItem.media.map((m) => m.url);
 
       document.getElementById("ed-title").value = editorItem.title || "";
@@ -4161,6 +4837,7 @@
         (m) => (Array.isArray(m.observations) && m.observations.length > 0) || (Array.isArray(m.observationStrokes) && m.observationStrokes.length > 0)
       );
       updateObservationUI();
+      renderLinkPicker();
       renderMediaList();
       renderEditorStage();
       document.getElementById("editor-modal").classList.add("active");
@@ -4252,6 +4929,88 @@
       });
     }
 
+    // Selector: a qué imagen de la función principal está ligada la subfunción que se edita.
+    function renderLinkPicker() {
+      const section = document.getElementById("ed-link-section");
+      const list = document.getElementById("ed-link-list");
+      const help = document.getElementById("ed-link-help");
+      list.innerHTML = "";
+      const parent = null; // El diagrama ya no liga subfunciones a imágenes: la sección se mantiene oculta.
+      if (!parent) { section.classList.add("hidden"); return; }
+      section.classList.remove("hidden");
+
+      const media = parent.media || [];
+      const current = media.some((m) => m.url === editorItem.parentMediaUrl) ? editorItem.parentMediaUrl : null;
+      help.textContent = media.length
+        ? "Elige la imagen de la función principal a la que pertenece. Sin vincular, queda suelta en el diagrama."
+        : "La función principal aún no tiene imágenes, así que esta subfunción quedará suelta.";
+
+      const options = [{ url: null, label: "Sin vincular", thumb: '<i class="fa-solid fa-link-slash"></i>' }].concat(
+        media.map((m, i) => ({ url: m.url, label: `Paso ${i + 1}`, thumb: buildThumbMediaHtml(m, 160) }))
+      );
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ed-link-opt" + (opt.url === current ? " active" : "");
+        btn.setAttribute("aria-pressed", opt.url === current ? "true" : "false");
+        btn.innerHTML = `<span class="ed-link-thumb">${opt.thumb}</span><span class="ed-link-label">${opt.label}</span>`;
+        btn.addEventListener("click", () => {
+          editorItem.parentMediaUrl = opt.url;
+          renderLinkPicker();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    // Reordenar imágenes arrastrando el asa (mouse y táctil). Durante el gesto solo se marca el destino;
+    // el orden se aplica al soltar y se guarda con "Guardar".
+    function setupMediaReorder(wrap) {
+      wrap.querySelectorAll(".media-item").forEach((row) => {
+        const grip = row.querySelector('[data-role="grip"]');
+        if (!grip) return;
+        grip.addEventListener("pointerdown", (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const rows = Array.from(wrap.querySelectorAll(".media-item"));
+          const fromIdx = rows.indexOf(row);
+          const others = rows.filter((r) => r !== row);
+          let toIdx = fromIdx;
+          row.classList.add("dragging");
+          try { grip.setPointerCapture(e.pointerId); } catch {}
+
+          const clearMarks = () => rows.forEach((r) => r.classList.remove("drop-before", "drop-after"));
+          const onMove = (ev) => {
+            toIdx = others.filter((r) => {
+              const rect = r.getBoundingClientRect();
+              return ev.clientY > rect.top + rect.height / 2;
+            }).length;
+            clearMarks();
+            if (toIdx < others.length) others[toIdx].classList.add("drop-before");
+            else if (others.length) others[others.length - 1].classList.add("drop-after");
+          };
+          const onEnd = () => {
+            grip.removeEventListener("pointermove", onMove);
+            grip.removeEventListener("pointerup", onEnd);
+            grip.removeEventListener("pointercancel", onEnd);
+            clearMarks();
+            row.classList.remove("dragging");
+            if (editorItem && toIdx !== fromIdx) {
+              const activeObj = editorItem.media[activeMediaIndex];
+              const moved = editorItem.media.splice(fromIdx, 1)[0];
+              editorItem.media.splice(toIdx, 0, moved);
+              activeMediaIndex = Math.max(0, editorItem.media.indexOf(activeObj));
+              toast("Orden de imágenes actualizado", "", "fa-arrows-up-down");
+            }
+            renderMediaList();
+          };
+          grip.addEventListener("pointermove", onMove);
+          grip.addEventListener("pointerup", onEnd);
+          grip.addEventListener("pointercancel", onEnd);
+        });
+      });
+    }
+
     function renderMediaList() {
       const wrap = document.getElementById("media-list");
       wrap.innerHTML = "";
@@ -4259,7 +5018,9 @@
       editorItem.media.forEach((m, idx) => {
         const el = document.createElement("div");
         el.className = "media-item" + (idx === activeMediaIndex ? " active" : "");
+        el.dataset.idx = String(idx);
         el.innerHTML = `
+          <span class="media-grip" data-role="grip" title="Arrastra para cambiar el orden" aria-label="Arrastrar para reordenar"><i class="fa-solid fa-grip-vertical"></i></span>
           <div class="media-item-thumb">${buildThumbMediaHtml(m, 200)}</div>
           <div class="media-item-body">
             <div style="font-size:12px;font-weight:600;color:var(--navy-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(mediaDisplayName(m, idx))}</div>
@@ -4278,6 +5039,10 @@
         el.querySelector(".media-item-thumb").addEventListener("click", selectMedia);
         el.querySelector(".media-item-body").addEventListener("click", selectMedia);
         el.querySelector('[data-role="remove"]').addEventListener("click", () => {
+          if (editorMode === "edit") {
+            const removed = editorItem.media[idx];
+            const live = findItem(editorItem.id);
+          }
           editorItem.media.splice(idx, 1);
           if (activeMediaIndex >= editorItem.media.length) activeMediaIndex = editorItem.media.length - 1;
           renderMediaList();
@@ -4285,6 +5050,7 @@
         });
         wrap.appendChild(el);
       });
+      setupMediaReorder(wrap);
     }
 
     function layoutEditorMediaLayer(layer, mediaEl) {
@@ -4962,6 +5728,22 @@
       }
     }
 
+    // URL de imagen de la función principal elegida para la subfunción (null si ya no existe).
+    function resolveEditorParentMediaUrl() {
+      if (editorMode !== "sub") return null;
+      const parent = findItem(editorParentId);
+      if (!parent || !editorItem.parentMediaUrl) return null;
+      return (parent.media || []).some((m) => m.url === editorItem.parentMediaUrl) ? editorItem.parentMediaUrl : null;
+    }
+
+    // Si se elimina una imagen, las subfunciones que estaban ligadas a ella quedan sueltas.
+    function unlinkSubfunctionsFromMissingMedia(feat) {
+      const urls = new Set((feat.media || []).map((m) => m.url));
+      (feat.subfunctions || []).forEach((s) => {
+        if (s.parentMediaUrl && !urls.has(s.parentMediaUrl)) s.parentMediaUrl = null;
+      });
+    }
+
     async function saveEditor() {
       if (!isUserAdmin || !editorItem) return;
       const titleInput = document.getElementById("ed-title");
@@ -5000,6 +5782,7 @@
           description: document.getElementById("ed-desc").value.trim(),
           progress: editorItem.progress || 10,
           media: cleanedMedia,
+          parentMediaUrl: resolveEditorParentMediaUrl(),
           subfunctions: []
         };
         parent.subfunctions.push(targetItem);
@@ -5011,25 +5794,25 @@
         targetItem.description = document.getElementById("ed-desc").value.trim();
         targetItem.media = cleanedMedia;
         if (!Array.isArray(targetItem.subfunctions)) targetItem.subfunctions = [];
+        if (editorMode === "sub") targetItem.parentMediaUrl = resolveEditorParentMediaUrl();
+        else unlinkSubfunctionsFromMissingMedia(targetItem);
       }
 
       if (canManageObservations) {
-        const obsResults = await Promise.all(
-          editorItem.media.map((m) => {
-            m.observations = (m.observations || []).filter((n) => (n.text || "").trim() !== "");
-            return persistMediaObservations(editorItem.id, m);
-          })
-        );
-        if (obsResults.some((ok) => !ok)) {
+        let observationsSaved = true;
+        for (const m of editorItem.media) {
+          m.observations = (m.observations || []).filter((n) => (n.text || "").trim() !== "");
+          if (!(await persistMediaObservations(editorItem.id, m))) observationsSaved = false;
+        }
+        if (!observationsSaved) {
           await persistAll();
           toast("Las Observaciones no se guardaron. Revisa permisos y vuelve a intentar.", "err");
           return;
         }
         const currentUrls = new Set(editorItem.media.map((m) => m.url));
-        const delTasks = editorOriginalMediaUrls
-          .filter((url) => !currentUrls.has(url))
-          .map((url) => deleteObservationsForMedia(editorItem.id, url));
-        if (delTasks.length) await Promise.all(delTasks);
+        for (const url of editorOriginalMediaUrls) {
+          if (!currentUrls.has(url)) await deleteObservationsForMedia(editorItem.id, url);
+        }
       }
 
       closeEditor();
@@ -5050,6 +5833,7 @@
         redirectToIndex();
       });
 
+      // Delegación en la lista de tarjetas
       const listEl = document.getElementById("objectives-list");
       listEl.addEventListener("click", (e) => {
         if (e.target.closest("input, [data-drag-handle]")) return;
@@ -5062,13 +5846,9 @@
           const subId = btn.dataset.sub;
 
           if (action === "toggle-subs") {
-            const cardEl = btn.closest(".feature-card");
-            const drawerEl = cardEl?.querySelector(".subfunctions-drawer");
-            const willOpen = collapsedIds.has(id);
-            if (willOpen) collapsedIds.delete(id);
+            if (collapsedIds.has(id)) collapsedIds.delete(id);
             else collapsedIds.add(id);
-            btn.classList.toggle("expanded", willOpen);
-            if (drawerEl) drawerEl.classList.toggle("open", willOpen);
+            renderList();
           } else if (action === "open-obs") {
             openObservationsPanel(id, null);
           } else if (action === "add-sub") {
@@ -5086,6 +5866,7 @@
               if (editingId === id) editingId = null;
               renderList();
               await deleteRowFromDb(id);
+              await persistAll();
               toast("Función eliminada", "", "fa-trash");
             });
           } else if (action === "delete-sub") {
@@ -5196,12 +5977,12 @@
       detailBackdrop.addEventListener("click", (e) => {
         if (e.target === detailBackdrop) closeDetailModal();
       });
-      document.getElementById("detailBackToMainBtn").addEventListener("click", () => {
-        detailState.subfunctionId = null;
-        detailState.fileIndex = 0;
-        resetDetailTransform();
-        renderDetailModal();
+      document.getElementById("detailToggleSubBtn").addEventListener("click", () => {
+        const feat = findItem(detailState.featureId);
+        if (!feat) return;
+        if (detailState.subfunctionId) detailBackToMain();
       });
+      document.getElementById("detailDiagramBackBtn").addEventListener("click", detailBackToMain);
       document.getElementById("detailEditBtn").addEventListener("click", () => {
         if (!isUserAdmin || !detailState.isOpen) return;
         const targetId = detailState.subfunctionId || detailState.featureId;
@@ -5223,8 +6004,8 @@
 
       detailModalBox.addEventListener("click", (e) => {
         const tabBtn = e.target.closest("[data-detail-tab]");
-        const prevBtn = e.target.closest("#detailPrevBtn");
-        const nextBtn = e.target.closest("#detailNextBtn");
+        const prevBtn = e.target.closest("#detailPrevBtn, [data-nav='prev']");
+        const nextBtn = e.target.closest("#detailNextBtn, [data-nav='next']");
         const thumbBtn = e.target.closest("[data-thumb-idx]");
         const principalCard = e.target.closest("[data-select-principal]");
         const subCard = e.target.closest("[data-select-sub]");
@@ -5250,10 +6031,7 @@
           resetDetailTransform();
           renderDetailModal();
         } else if (principalCard) {
-          detailState.subfunctionId = null;
-          detailState.fileIndex = 0;
-          resetDetailTransform();
-          renderDetailModal();
+          detailBackToMain();
         } else if (subCard) {
           detailState.subfunctionId = subCard.dataset.selectSub;
           detailState.fileIndex = 0;
@@ -5297,6 +6075,7 @@
         toast("Observación agregada", "ok");
       });
 
+      // Zoom y arrastre (pan) en Detail Stage para inspeccionar imagen y notas alrededor
       const detailStage = document.getElementById("detailStage");
       detailStage.addEventListener("wheel", (e) => {
         if (!detailStageMediaEl) return;
