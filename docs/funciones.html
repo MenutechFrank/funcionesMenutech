@@ -3783,7 +3783,7 @@
         const tier = getProgressTier(pct);
         const subs = Array.isArray(feat.subfunctions) ? feat.subfunctions : [];
         const hasSubs = subs.length > 0;
-        const isOpen = !collapsedIds.has(feat.id);
+        const isOpen = collapsedIds.has(feat.id); // collapsedIds = ids con subfunciones desplegadas (por defecto todas cerradas)
         const mediaList = Array.isArray(feat.media) ? feat.media : [];
         const primary = mediaList[0] || null;
         const obsCount = canManageObservations ? countObservations(feat) : 0;
@@ -5786,7 +5786,7 @@
           subfunctions: []
         };
         parent.subfunctions.push(targetItem);
-        collapsedIds.delete(parent.id);
+        collapsedIds.add(parent.id);
       } else {
         targetItem = findItem(editorItem.id);
         if (!targetItem) return;
