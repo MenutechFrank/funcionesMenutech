@@ -96,53 +96,18 @@
 
     /* ================= TOP BAR ================= */
     .topbar {
-      background: var(--navy-900);
-      color: #fff;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+      pointer-events: none;
     }
-
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.85rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-    }
-
-    .topbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-logo-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand-orange), #f97316);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
-      flex-shrink: 0;
-    }
-
-    .topbar-title { font-size: 1.15rem; font-weight: 700; line-height: 1.1; }
-    .topbar-sub { font-size: 0.75rem; color: #94a3b8; }
 
     .topbar-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.65rem;
+      pointer-events: auto;
     }
 
     .btn-top {
@@ -175,22 +140,11 @@
       box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
       display: none;
     }
-    body.is-admin-user .btn-add-feature { display: inline-flex; }
+    body.is-admin-editing .btn-add-feature { display: inline-flex; }
     .btn-add-feature:hover {
       background: var(--brand-orange-hover);
       transform: translateY(-1px);
     }
-
-    .btn-logout {
-      color: #94a3b8;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-logout:hover { color: #fff; background: var(--navy-800); }
 
     /* ================= MAIN CONTAINER ================= */
     .main-container {
@@ -774,25 +728,15 @@
     }
 
     /* ================= INTERFAZ ROADMAP: CABECERA, RESUMEN Y TARJETAS ================= */
-    .topbar {
-      background: #020617;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
-      box-shadow: var(--shadow-sm);
+    .topbar-inner {
+      max-width: 1152px;
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
     }
-    .topbar-inner { max-width: 1152px; min-height: 64px; padding: 0.6rem 1.5rem; }
-    .brand-logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f97316, #f59e0b);
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
-    }
-    .brand-logo-box svg { width: 20px; height: 20px; }
-    .topbar-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
-    .topbar-title .topbar-dot { color: #64748b; font-weight: 600; }
-    .topbar-title .topbar-accent { color: #fb923c; font-weight: 600; }
-    .topbar-brand > div:last-child { min-width: 0; }
-    .topbar-sub { color: #94a3b8; }
     .topbar-controls { gap: 0.6rem; }
     .btn-top { border-radius: 12px; padding: 0.5rem 0.95rem; }
     .btn-edit-toggle { background: #0f172a; border: 1px solid rgba(51, 65, 85, 0.8); color: #e2e8f0; }
@@ -805,7 +749,6 @@
       box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
     }
     .btn-add-feature:hover { background: linear-gradient(90deg, #f97316, #fbbf24); }
-    .btn-logout { border-radius: 12px; }
 
     .main-container { max-width: 1152px; padding: 1.75rem 1.5rem 4rem; }
 
@@ -1683,6 +1626,9 @@
     .tree-rows.is-multi .tree-child:first-child::before { left: -9px; }
     .tree-drop { position: absolute !important; top: 2px; left: 50%; margin-left: -1px; height: 16px !important; }
     .tree-drop::after { display: none !important; }
+    .tree-seq-item { display: flex; justify-content: center; }
+    .tree-seq-item .flow-folder { width: 100%; max-width: 240px; }
+    .tree-seq-item .flow-node-thumb { height: 3.6rem; }
     .tree-empty { margin: 0.75rem 0 0; text-align: center; font-size: 0.75rem; color: #94a3b8; }
     .tree-child .flow-folder { padding: 0.4rem; }
     .flow-folder.is-active {
@@ -2530,19 +2476,9 @@
 <body class="auth-pending">
 
   <div id="app-shell">
-    <!-- ==================== TOP BAR ==================== -->
-    <header class="topbar">
+    <!-- ==================== BOTONES DE EDICIÓN ==================== -->
+    <div class="topbar">
       <div class="topbar-inner">
-        <div class="topbar-brand">
-          <div class="brand-logo-box">
-            <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7"/></svg>
-          </div>
-          <div>
-            <div class="topbar-title"><span>Menutech</span><span class="topbar-dot">·</span><span class="topbar-accent">Roadmap</span></div>
-            <div class="topbar-sub">Seguimiento de producto para restaurantes</div>
-          </div>
-        </div>
-
         <div class="topbar-controls">
           <button type="button" id="btn-toggle-admin" class="btn-top btn-edit-toggle" title="Activar o desactivar controles de edición">
             <i class="fa-solid fa-lock" id="icon-admin-status"></i>
@@ -2553,13 +2489,9 @@
             <i class="fa-solid fa-plus"></i>
             <span>Agregar Función</span>
           </button>
-
-          <button type="button" id="logout-btn" class="btn-logout" title="Cerrar sesión" aria-label="Cerrar sesión">
-            <i class="fa-solid fa-right-from-bracket"></i>
-          </button>
         </div>
       </div>
-    </header>
+    </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
     <main class="main-container">
@@ -2642,20 +2574,17 @@
             </div>
 
             <div class="detail-actions">
-              <button type="button" id="detailPrevBtn" class="detail-act-btn dark hidden" title="Archivo anterior" aria-label="Archivo anterior">
+              <button type="button" id="detailPrevBtn" class="detail-act-btn dark hidden" title="Paso anterior" aria-label="Paso anterior">
                 <i class="fa-solid fa-chevron-left"></i>
                 <span>Anterior paso</span>
               </button>
-              <button type="button" id="detailNextBtn" class="detail-act-btn orange hidden" title="Archivo siguiente" aria-label="Archivo siguiente">
+              <button type="button" id="detailNextBtn" class="detail-act-btn orange hidden" title="Siguiente subfunción" aria-label="Siguiente subfunción">
                 <span>Siguiente paso</span>
                 <i class="fa-solid fa-chevron-right"></i>
               </button>
               <button type="button" id="detailToggleSubBtn" class="detail-act-btn amber hidden" title="Ver o salir de la subfunción">
                 <i class="fa-solid fa-angles-right"></i>
                 <span id="detailToggleSubLabel">Ver subfunción</span>
-              </button>
-              <button type="button" id="detailEditBtn" class="detail-header-btn hidden" title="Editar en canvas" aria-label="Editar">
-                <i class="fa-solid fa-pen"></i>
               </button>
               <button type="button" id="detailFullscreenBtn" class="detail-header-btn" title="Pantalla completa" aria-label="Pantalla completa">
                 <i class="fa-solid fa-expand"></i>
@@ -3770,7 +3699,7 @@
             <div style="font-size: 2.2rem; color: #94a3b8; margin-bottom: 0.75rem;"><i class="fa-regular fa-folder-open"></i></div>
             <h3 class="font-display" style="font-size: 1.2rem; margin-bottom: 0.35rem;">No hay funciones registradas</h3>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Comienza agregando la primera funcionalidad del producto Menutech.</p>
-            ${isUserAdmin ? `<button type="button" class="btn-primary" id="empty-add-btn"><i class="fa-solid fa-plus"></i> Agregar Función</button>` : ""}
+            ${isUserAdmin && isEditingActive ? `<button type="button" class="btn-primary" id="empty-add-btn"><i class="fa-solid fa-plus"></i> Agregar Función</button>` : ""}
           </div>
         `;
         const emptyAddBtn = document.getElementById("empty-add-btn");
@@ -3783,7 +3712,7 @@
         const tier = getProgressTier(pct);
         const subs = Array.isArray(feat.subfunctions) ? feat.subfunctions : [];
         const hasSubs = subs.length > 0;
-        const isOpen = !collapsedIds.has(feat.id);
+        const isOpen = collapsedIds.has(feat.id); // collapsedIds = ids con subfunciones desplegadas (por defecto todas cerradas)
         const mediaList = Array.isArray(feat.media) ? feat.media : [];
         const primary = mediaList[0] || null;
         const obsCount = canManageObservations ? countObservations(feat) : 0;
@@ -4379,8 +4308,6 @@
     function treeSubHtml(sub, order, isActive) {
       const files = sub.media || [];
       return `
-        <div class="tree-child">
-          <div class="flow-link-line is-sub tree-drop" aria-hidden="true"></div>
           <button type="button" class="flow-folder${isActive ? " is-active" : ""}" data-select-sub="${escapeHtml(sub.id)}"
             data-active-node="${isActive ? "true" : "false"}" ${isActive ? 'aria-current="true"' : ""}
             title="Ver imágenes de ${escapeHtml(sub.title || "la subfunción")}">
@@ -4391,22 +4318,18 @@
               <span>${mediaCountLabel(files)}</span>
               <span class="flow-folder-pct">${computeProgress(sub)}%</span>
             </p>
-          </button>
-        </div>`;
+          </button>`;
     }
 
-    // Árbol: un nodo para la función principal y, debajo, un nodo por subfunción.
+    // Secuencia vertical: función principal arriba y, hacia abajo, una subfunción tras otra en una sola línea.
     function buildTreeHtml(feat, activeSubId) {
       const subs = feat.subfunctions || [];
       let html = `<div class="tree-root">${treeRootHtml(feat, !activeSubId)}</div>`;
       if (subs.length === 0) return html + `<p class="tree-empty">Esta función no tiene subfunciones.</p>`;
-      const PER_ROW = 3;
-      const rows = [];
-      for (let i = 0; i < subs.length; i += PER_ROW) rows.push(subs.slice(i, i + PER_ROW).map((sub, j) => ({ sub, order: i + j })));
-      html += `<div class="tree-stem" aria-hidden="true"><div class="flow-link-line"></div></div>`;
-      html += `<div class="tree-rows${rows.length > 1 ? " is-multi" : ""}">${rows
-        .map((r) => `<div class="tree-row">${r.map((e) => treeSubHtml(e.sub, e.order, e.sub.id === activeSubId)).join("")}</div>`)
-        .join("")}</div>`;
+      subs.forEach((sub, i) => {
+        html += `<div class="tree-stem" aria-hidden="true"><div class="flow-link-line"></div></div>`;
+        html += `<div class="tree-seq-item">${treeSubHtml(sub, i, sub.id === activeSubId)}</div>`;
+      });
       return html;
     }
 
@@ -4468,7 +4391,6 @@
       const currentFile = files[detailState.fileIndex] || null;
 
       // Tarjeta superior: título, tipo, descripción, avance y acciones
-      document.getElementById("detailEditBtn").classList.toggle("hidden", !isUserAdmin);
       document.getElementById("detailModalTitle").textContent = currentEntity.title || "Sin título";
       document.getElementById("detailModalDesc").textContent = currentEntity.description || "Sin descripción detallada.";
       const kindPill = document.getElementById("detailKindPill");
@@ -4499,8 +4421,11 @@
           ? `${activeSub.title || "Subfunción"} · Imagen ${detailState.fileIndex + 1} de ${files.length}`
           : `Imagen ${detailState.fileIndex + 1} de ${files.length}`;
 
-      document.getElementById("detailPrevBtn").classList.toggle("hidden", files.length <= 1);
-      document.getElementById("detailNextBtn").classList.toggle("hidden", files.length <= 1);
+      // Anterior / Siguiente paso: recorren la secuencia función principal -> subfunción 1 -> 2 -> ...
+      const seqSubs = feat.subfunctions || [];
+      const seqPos = activeSub ? seqSubs.findIndex((x) => x.id === activeSub.id) + 1 : 0;
+      document.getElementById("detailPrevBtn").classList.toggle("hidden", seqSubs.length === 0 || seqPos === 0);
+      document.getElementById("detailNextBtn").classList.toggle("hidden", seqSubs.length === 0 || seqPos >= seqSubs.length);
 
       const toggleSubBtn = document.getElementById("detailToggleSubBtn");
       toggleSubBtn.classList.toggle("hidden", !activeSub);
@@ -5786,7 +5711,7 @@
           subfunctions: []
         };
         parent.subfunctions.push(targetItem);
-        collapsedIds.delete(parent.id);
+        collapsedIds.add(parent.id);
       } else {
         targetItem = findItem(editorItem.id);
         if (!targetItem) return;
@@ -5827,11 +5752,6 @@
       document.getElementById("btn-toggle-admin").addEventListener("click", () => toggleEditMode());
       document.getElementById("exit-edit-banner-btn").addEventListener("click", () => toggleEditMode(false));
       document.getElementById("btn-add-inline").addEventListener("click", () => window.openNewFeatureEditor());
-
-      document.getElementById("logout-btn").addEventListener("click", async () => {
-        try { await sb.auth.signOut(); } catch {}
-        redirectToIndex();
-      });
 
       // Delegación en la lista de tarjetas
       const listEl = document.getElementById("objectives-list");
@@ -5983,12 +5903,6 @@
         if (detailState.subfunctionId) detailBackToMain();
       });
       document.getElementById("detailDiagramBackBtn").addEventListener("click", detailBackToMain);
-      document.getElementById("detailEditBtn").addEventListener("click", () => {
-        if (!isUserAdmin || !detailState.isOpen) return;
-        const targetId = detailState.subfunctionId || detailState.featureId;
-        closeDetailModal();
-        window.openEditor(targetId);
-      });
       document.getElementById("detailFullscreenBtn").addEventListener("click", () => {
         if (!document.fullscreenElement) {
           detailModalBox.requestFullscreen().catch(() => toast("Pantalla completa no disponible en este navegador.", "warn"));
@@ -6004,8 +5918,10 @@
 
       detailModalBox.addEventListener("click", (e) => {
         const tabBtn = e.target.closest("[data-detail-tab]");
-        const prevBtn = e.target.closest("#detailPrevBtn, [data-nav='prev']");
-        const nextBtn = e.target.closest("#detailNextBtn, [data-nav='next']");
+        const stepPrev = e.target.closest("#detailPrevBtn");
+        const stepNext = e.target.closest("#detailNextBtn");
+        const prevBtn = e.target.closest("[data-nav='prev']");
+        const nextBtn = e.target.closest("[data-nav='next']");
         const thumbBtn = e.target.closest("[data-thumb-idx]");
         const principalCard = e.target.closest("[data-select-principal]");
         const subCard = e.target.closest("[data-select-sub]");
@@ -6017,6 +5933,15 @@
 
         if (tabBtn) {
           detailState.activeTab = tabBtn.dataset.detailTab;
+          renderDetailModal();
+        } else if (stepPrev || stepNext) {
+          const seq = [null, ...(feat.subfunctions || []).map((x) => x.id)];
+          const cur = Math.max(0, seq.indexOf(detailState.subfunctionId || null));
+          const ni = cur + (stepNext ? 1 : -1);
+          if (ni < 0 || ni >= seq.length) return;
+          detailState.subfunctionId = seq[ni];
+          detailState.fileIndex = 0;
+          resetDetailTransform();
           renderDetailModal();
         } else if (prevBtn && files.length > 1) {
           detailState.fileIndex = (detailState.fileIndex - 1 + files.length) % files.length;
@@ -6181,8 +6106,8 @@
           }
         }
         if (detailState.isOpen && !activeObsFeatureId && !document.getElementById("editor-modal").classList.contains("active")) {
-          if (e.key === "ArrowRight") document.getElementById("detailNextBtn")?.click();
-          if (e.key === "ArrowLeft") document.getElementById("detailPrevBtn")?.click();
+          if (e.key === "ArrowRight") document.querySelector("#detailStage .detail-nav-btn.next")?.click();
+          if (e.key === "ArrowLeft") document.querySelector("#detailStage .detail-nav-btn.prev")?.click();
         }
       });
 
