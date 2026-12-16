@@ -338,6 +338,7 @@ async function loadData() {
   try {
     const { data, error } = await sb.from(TABLE).select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: true });
     if (error) throw error;
+    lastLoadError = null;
     if (data && data.length > 0) {
       objectives = data.map((row) => normalizeItem({
         id: row.id,
@@ -361,7 +362,7 @@ async function loadData() {
 }
 
 function saveData() {
-  if (!isUserAdmin) return;
+  if (!isUserAdmin || lastLoadError) return;
   saveLocalBackup();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(persistAll, 250);
@@ -377,6 +378,7 @@ function saveErrorMessage(err) {
 
 async function persistAll() {
   if (!isUserAdmin) return true;
+  if (lastLoadError) return false;
   saveLocalBackup();
   let firstError = null;
   for (let i = 0; i < objectives.length; i++) {
@@ -404,14 +406,14 @@ async function persistAll() {
 }
 
 function schedulePersistOne(item) {
-  if (!isUserAdmin || !item) return;
+  if (!isUserAdmin || lastLoadError || !item) return;
   saveLocalBackup();
   clearTimeout(persistTimers.get(item.id));
   persistTimers.set(item.id, setTimeout(() => persistOne(item), 250));
 }
 
 async function persistOne(item) {
-  if (!isUserAdmin) return;
+  if (!isUserAdmin || lastLoadError) return;
   saveLocalBackup();
   const index = objectives.findIndex((o) => o.id === item.id);
   const { error } = await sb.from(TABLE).upsert({
@@ -494,7 +496,12 @@ function disableAdminUI() {
 
 function toggleEditMode(forceState) {
   if (!isUserAdmin) return;
-  isEditingActive = typeof forceState === "boolean" ? forceState : !isEditingActive;
+  const nextState = typeof forceState === "boolean" ? forceState : !isEditingActive;
+  if (nextState && lastLoadError) {
+    toast("Modo solo lectura: falló la carga del servidor. Recarga la página para reintentar.", "err");
+    return;
+  }
+  isEditingActive = nextState;
   const btnToggle = document.getElementById("btn-toggle-admin");
   const icon = document.getElementById("icon-admin-status");
   const text = document.getElementById("text-admin-status");
