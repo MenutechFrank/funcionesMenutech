@@ -2,6 +2,23 @@
 
 Este documento resume la separación del proyecto en módulos independientes (anteriormente un único archivo de más de 6,000 líneas) y los últimos commits realizados sobre esta rama.
 
+## Cómo ejecutar el proyecto localmente
+
+Al usar módulos ES (`type="module"`), el navegador bloquea las importaciones si se abre el archivo directamente desde el explorador (`file://`). Es necesario servir la carpeta `docs/` mediante un servidor HTTP local (cualquier servidor estático funciona, por ejemplo **Live Server** en VS Code, `npx serve`, o **Python** como se muestra a continuación):
+
+```bash
+# 1. Ubicarse dentro de la carpeta docs
+cd docs
+
+# 2. Ejemplo: iniciar un servidor local con Python (puedes usar otro puerto si 8000 está ocupado)
+python -m http.server 8000
+```
+
+Luego abre en tu navegador: `http://localhost:8000/index.html` (o `http://localhost:8000/funciones.html`).
+Para detener el servidor en la terminal, presiona `Ctrl + C`.
+
+---
+
 ## Estructura de archivos (`docs/`)
 
 - **`index.html`**: Punto de entrada e inicio de sesión de la aplicación.
