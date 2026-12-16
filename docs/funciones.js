@@ -1225,7 +1225,6 @@ function renderDetailModal() {
   const currentFile = files[detailState.fileIndex] || null;
 
   // Tarjeta superior: título, tipo, descripción, avance y acciones
-  document.getElementById("detailEditBtn").classList.toggle("hidden", !isUserAdmin);
   document.getElementById("detailModalTitle").textContent = currentEntity.title || "Sin título";
   document.getElementById("detailModalDesc").textContent = currentEntity.description || "Sin descripción detallada.";
   const kindPill = document.getElementById("detailKindPill");
@@ -2526,11 +2525,6 @@ function setupEvents() {
   document.getElementById("exit-edit-banner-btn").addEventListener("click", () => toggleEditMode(false));
   document.getElementById("btn-add-inline").addEventListener("click", () => window.openNewFeatureEditor());
 
-  document.getElementById("logout-btn").addEventListener("click", async () => {
-    try { await sb.auth.signOut(); } catch {}
-    redirectToIndex();
-  });
-
   // Delegación en la lista de tarjetas
   const listEl = document.getElementById("objectives-list");
   listEl.addEventListener("click", (e) => {
@@ -2681,12 +2675,6 @@ function setupEvents() {
     if (detailState.subfunctionId) detailBackToMain();
   });
   document.getElementById("detailDiagramBackBtn").addEventListener("click", detailBackToMain);
-  document.getElementById("detailEditBtn").addEventListener("click", () => {
-    if (!isUserAdmin || !detailState.isOpen) return;
-    const targetId = detailState.subfunctionId || detailState.featureId;
-    closeDetailModal();
-    window.openEditor(targetId);
-  });
   document.getElementById("detailFullscreenBtn").addEventListener("click", () => {
     if (!document.fullscreenElement) {
       detailModalBox.requestFullscreen().catch(() => toast("Pantalla completa no disponible en este navegador.", "warn"));
