@@ -198,20 +198,43 @@ function getObservationEntry(itemId, mediaUrl) {
   return observationsMap.get(obsKey(itemId, mediaUrl)) || { observations: [], strokes: [] };
 }
 
+const loadedObsStrokeItems = new Set();
+
 async function loadObservations() {
+  loadedObsStrokeItems.clear();
   try {
-    const { data, error } = await sb.from(OBS_TABLE).select("*");
+    const { data, error } = await sb.from(OBS_TABLE).select("item_id, media_url, observations");
     if (error) throw error;
     observationsMap = new Map();
     (data || []).forEach((row) => {
       observationsMap.set(obsKey(row.item_id, row.media_url), {
         observations: normalizeObservationList(row.observations),
-        strokes: Array.isArray(row.strokes) ? row.strokes : []
+        strokes: []
       });
     });
   } catch (e) {
     console.warn("No se pudieron cargar las Observaciones:", e);
     observationsMap = new Map();
+  }
+}
+
+async function ensureObservationStrokes(itemId) {
+  if (!itemId || loadedObsStrokeItems.has(itemId)) return false;
+  loadedObsStrokeItems.add(itemId);
+  try {
+    const { data, error } = await sb.from(OBS_TABLE).select("media_url, strokes").eq("item_id", itemId);
+    if (error) throw error;
+    (data || []).forEach((row) => {
+      const key = obsKey(itemId, row.media_url);
+      const existing = observationsMap.get(key) || { observations: [], strokes: [] };
+      existing.strokes = Array.isArray(row.strokes) ? row.strokes : [];
+      observationsMap.set(key, existing);
+    });
+    return true;
+  } catch (e) {
+    loadedObsStrokeItems.delete(itemId);
+    console.warn("No se pudieron cargar los trazos de observaciones:", e);
+    return false;
   }
 }
 
@@ -837,6 +860,11 @@ function openObservationsPanel(featureId, specificMediaUrl = null) {
 
   renderObservationsPanelList(feat, allFiles);
   obsBackdrop.classList.remove("hidden");
+  ensureObservationStrokes(featureId).then((loaded) => {
+    if (loaded && activeObsFeatureId === featureId) {
+      renderObservationsPanelList(feat, getAllFeatureMedia(feat));
+    }
+  });
 }
 
 function closeObservationsPanel() {
@@ -959,6 +987,12 @@ function openDetailModal(featureId, subfunctionId = null, fileIndex = 0, initial
 
   detailBackdrop.classList.remove("hidden", "closing");
   renderDetailModal();
+  const targetObsId = subfunctionId || featureId;
+  ensureObservationStrokes(targetObsId).then((loaded) => {
+    if (loaded && detailState.isOpen && detailState.featureId === featureId) {
+      renderDetailModal();
+    }
+  });
 }
 
 function resetDetailTransform() {
