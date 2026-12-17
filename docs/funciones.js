@@ -380,29 +380,30 @@ async function persistAll() {
   if (!isUserAdmin) return true;
   if (lastLoadError) return false;
   saveLocalBackup();
-  let firstError = null;
-  for (let i = 0; i < objectives.length; i++) {
-    const o = objectives[i];
-    const { error } = await sb.from(TABLE).upsert({
-      id: o.id,
-      title: o.title || "",
-      description: o.description || "",
-      progress: computeProgress(o),
-      media: o.media || [],
-      subfunctions: o.subfunctions || [],
-      sort_order: i,
-      updated_at: (new Date()).toISOString()
-    });
-    if (error && !firstError) firstError = error;
-  }
-  if (firstError) {
-    lastSaveError = firstError;
-    console.error("Error guardando avances:", firstError);
-    toast(saveErrorMessage(firstError), "err");
-  } else {
+  if (objectives.length === 0) {
     lastSaveError = null;
+    return true;
   }
-  return !firstError;
+  const now = (new Date()).toISOString();
+  const rows = objectives.map((o, i) => ({
+    id: o.id,
+    title: o.title || "",
+    description: o.description || "",
+    progress: computeProgress(o),
+    media: o.media || [],
+    subfunctions: o.subfunctions || [],
+    sort_order: i,
+    updated_at: now
+  }));
+  const { error } = await sb.from(TABLE).upsert(rows);
+  if (error) {
+    lastSaveError = error;
+    console.error("Error guardando avances:", error);
+    toast(saveErrorMessage(error), "err");
+    return false;
+  }
+  lastSaveError = null;
+  return true;
 }
 
 function schedulePersistOne(item) {
@@ -2502,7 +2503,7 @@ async function saveEditor() {
       if (!(await persistMediaObservations(editorItem.id, m))) observationsSaved = false;
     }
     if (!observationsSaved) {
-      await persistAll();
+      await persistOne(targetItem);
       toast("Las Observaciones no se guardaron. Revisa permisos y vuelve a intentar.", "err");
       return;
     }
@@ -2515,7 +2516,7 @@ async function saveEditor() {
   closeEditor();
   renderList();
   if (detailState.isOpen) renderDetailModal();
-  await persistAll();
+  await persistOne(targetItem);
   toast("Cambios guardados", "ok");
 }
 
