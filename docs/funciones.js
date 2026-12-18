@@ -108,10 +108,9 @@ let editorObsNotesLayer = null;
 
 // ------------- Inicialización -------------
 async function init() {
-  await loadData();
-  renderList();
   setupEvents();
-  await window.verifyAdminAuth();
+  await Promise.all([loadData(), window.verifyAdminAuth()]);
+  renderList();
 }
 
 // ------------- Utilidades -------------
