@@ -2530,6 +2530,8 @@ async function saveEditor() {
     else unlinkSubfunctionsFromMissingMedia(targetItem);
   }
 
+  const itemToPersist = editorMode === "sub" ? findItem(editorParentId) : targetItem;
+
   if (canManageObservations) {
     let observationsSaved = true;
     for (const m of editorItem.media) {
@@ -2537,7 +2539,7 @@ async function saveEditor() {
       if (!(await persistMediaObservations(editorItem.id, m))) observationsSaved = false;
     }
     if (!observationsSaved) {
-      await persistOne(targetItem);
+      if (itemToPersist) await persistOne(itemToPersist);
       toast("Las Observaciones no se guardaron. Revisa permisos y vuelve a intentar.", "err");
       return;
     }
@@ -2550,7 +2552,7 @@ async function saveEditor() {
   closeEditor();
   renderList();
   if (detailState.isOpen) renderDetailModal();
-  await persistOne(targetItem);
+  if (itemToPersist) await persistOne(itemToPersist);
   toast("Cambios guardados", "ok");
 }
 
@@ -2573,9 +2575,12 @@ function setupEvents() {
       const subId = btn.dataset.sub;
 
       if (action === "toggle-subs") {
-        if (collapsedIds.has(id)) collapsedIds.delete(id);
-        else collapsedIds.add(id);
-        renderList();
+        const willOpen = !collapsedIds.has(id);
+        if (willOpen) collapsedIds.add(id);
+        else collapsedIds.delete(id);
+        btn.classList.toggle("expanded", willOpen);
+        const drawer = btn.closest(".feature-card")?.querySelector(".subfunctions-drawer");
+        if (drawer) drawer.classList.toggle("open", willOpen);
       } else if (action === "open-obs") {
         openObservationsPanel(id, null);
       } else if (action === "add-sub") {
