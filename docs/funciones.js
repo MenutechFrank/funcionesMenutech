@@ -433,7 +433,24 @@ function schedulePersistOne(item) {
   if (!isUserAdmin || lastLoadError || !item) return;
   saveLocalBackup();
   clearTimeout(persistTimers.get(item.id));
-  persistTimers.set(item.id, setTimeout(() => persistOne(item), 250));
+  persistTimers.set(item.id, setTimeout(() => persistProgress(item), 250));
+}
+
+async function persistProgress(item) {
+  if (!isUserAdmin || lastLoadError || !item) return;
+  saveLocalBackup();
+  const { error } = await sb.from(TABLE).update({
+    progress: computeProgress(item),
+    subfunctions: item.subfunctions || [],
+    updated_at: (new Date()).toISOString()
+  }).eq("id", item.id);
+  if (error) {
+    lastSaveError = error;
+    console.error("Error guardando avance:", error);
+    toast(saveErrorMessage(error), "err");
+  } else {
+    lastSaveError = null;
+  }
 }
 
 async function persistOne(item) {
